@@ -169,8 +169,34 @@
       "city": "Regina",
       "region": "Saskatchewan",
       "country": "Canada",
-      "latitude": 50.45046,
+            "latitude": 50.45046,
       "longitude": -104.63329
+    },
+    {
+      "venueId": "SLV-08664",
+      "masterName": "RBC Convention Centre",
+      "aliases": [
+        "Winnipeg Convention Centre",
+        "RBC Convention Centre Winnipeg"
+      ],
+      "nameHistory": [
+        {
+          "name": "Winnipeg Convention Centre",
+          "startDate": "1975-01-01",
+          "endDate": "2013-07-01"
+        },
+        {
+          "name": "RBC Convention Centre",
+          "startDate": "2013-07-02",
+          "endDate": null
+        }
+      ],
+      "address": "375 York Avenue",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.8894,
+      "longitude": -97.1430
     }
   ]
 }
