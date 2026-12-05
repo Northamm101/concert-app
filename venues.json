@@ -221,8 +221,34 @@
       "city": "Toronto",
       "region": "Ontario",
       "country": "Canada",
-      "latitude": 43.6435,
+            "latitude": 43.6435,
       "longitude": -79.3791
+    },
+    {
+      "venueId": "SLV-01039",
+      "masterName": "Rogers Centre",
+      "aliases": [
+        "SkyDome",
+        "Sky Dome"
+      ],
+      "nameHistory": [
+        {
+          "name": "SkyDome",
+          "startDate": "1989-06-03",
+          "endDate": "2005-02-01"
+        },
+        {
+          "name": "Rogers Centre",
+          "startDate": "2005-02-02",
+          "endDate": null
+        }
+      ],
+      "address": "1 Blue Jays Way",
+      "city": "Toronto",
+      "region": "Ontario",
+      "country": "Canada",
+      "latitude": 43.6414,
+      "longitude": -79.3894
     }
   ]
 }
