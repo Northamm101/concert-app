@@ -247,8 +247,37 @@
       "city": "Toronto",
       "region": "Ontario",
       "country": "Canada",
-      "latitude": 43.6414,
+            "latitude": 43.6414,
       "longitude": -79.3894
+    },
+    {
+      "venueId": "SLV-04327",
+      "masterName": "Hubert H. Humphrey Metrodome",
+      "aliases": [
+        "H.H.H. Metrodome",
+        "HHH Metrodome",
+        "Metrodome",
+        "Mall of America Field",
+        "Mall of America Field at the Hubert H. Humphrey Metrodome"
+      ],
+      "nameHistory": [
+        {
+          "name": "Hubert H. Humphrey Metrodome",
+          "startDate": "1982-04-03",
+          "endDate": "2009-10-04"
+        },
+        {
+          "name": "Mall of America Field",
+          "startDate": "2009-10-05",
+          "endDate": "2013-12-29"
+        }
+      ],
+      "address": "900 S 5th St (former site)",
+      "city": "Minneapolis",
+      "region": "Minnesota",
+      "country": "United States",
+      "latitude": 44.9738,
+      "longitude": -93.2581
     }
   ]
 }
