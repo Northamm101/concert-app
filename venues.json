@@ -195,8 +195,34 @@
       "city": "Winnipeg",
       "region": "Manitoba",
       "country": "Canada",
-      "latitude": 49.8894,
+            "latitude": 49.8894,
       "longitude": -97.1430
+    },
+    {
+      "venueId": "SLV-01043",
+      "masterName": "Scotiabank Arena",
+      "aliases": [
+        "Air Canada Centre",
+        "ACC"
+      ],
+      "nameHistory": [
+        {
+          "name": "Air Canada Centre",
+          "startDate": "1999-02-19",
+          "endDate": "2018-06-30"
+        },
+        {
+          "name": "Scotiabank Arena",
+          "startDate": "2018-07-01",
+          "endDate": null
+        }
+      ],
+      "address": "40 Bay Street",
+      "city": "Toronto",
+      "region": "Ontario",
+      "country": "Canada",
+      "latitude": 43.6435,
+      "longitude": -79.3791
     }
   ]
 }
