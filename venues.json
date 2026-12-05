@@ -297,8 +297,34 @@
       "city": "Minneapolis",
       "region": "Minnesota",
       "country": "United States",
-      "latitude": 44.9737,
+            "latitude": 44.9737,
       "longitude": -93.2576
+    },
+    {
+      "venueId": "SLV-04382",
+      "masterName": "Grand Casino Arena",
+      "aliases": [
+        "Xcel Energy Center",
+        "Xcel Energy Centre"
+      ],
+      "nameHistory": [
+        {
+          "name": "Xcel Energy Center",
+          "startDate": "2000-09-29",
+          "endDate": "2025-09-02"
+        },
+        {
+          "name": "Grand Casino Arena",
+          "startDate": "2025-09-03",
+          "endDate": null
+        }
+      ],
+      "address": "199 W Kellogg Blvd",
+      "city": "Saint Paul",
+      "region": "Minnesota",
+      "country": "United States",
+      "latitude": 44.9448,
+      "longitude": -93.1011
     }
   ]
 }
