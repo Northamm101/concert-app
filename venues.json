@@ -276,8 +276,29 @@
       "city": "Minneapolis",
       "region": "Minnesota",
       "country": "United States",
-      "latitude": 44.9738,
+            "latitude": 44.9738,
       "longitude": -93.2581
+    },
+    {
+      "venueId": "SLV-04356",
+      "masterName": "U.S. Bank Stadium",
+      "aliases": [
+        "US Bank Stadium",
+        "U S Bank Stadium"
+      ],
+      "nameHistory": [
+        {
+          "name": "U.S. Bank Stadium",
+          "startDate": "2016-07-22",
+          "endDate": null
+        }
+      ],
+      "address": "401 Chicago Avenue",
+      "city": "Minneapolis",
+      "region": "Minnesota",
+      "country": "United States",
+      "latitude": 44.9737,
+      "longitude": -93.2576
     }
   ]
 }
