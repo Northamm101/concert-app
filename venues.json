@@ -375,8 +375,79 @@
       "city": "Minneapolis",
       "region": "Minnesota",
       "country": "United States",
-      "latitude": 44.9773,
+            "latitude": 44.9773,
       "longitude": -93.2290
+    },
+    {
+      "venueId": "SLV-02733",
+      "masterName": "Wrigley Field",
+      "aliases": [
+        "Weeghman Park",
+        "Cubs Park"
+      ],
+      "nameHistory": [
+        {
+          "name": "Weeghman Park",
+          "startDate": "1914-04-23",
+          "endDate": "1919-12-31"
+        },
+        {
+          "name": "Cubs Park",
+          "startDate": "1920-01-01",
+          "endDate": "1926-11-30"
+        },
+        {
+          "name": "Wrigley Field",
+          "startDate": "1926-12-01",
+          "endDate": null
+        }
+      ],
+      "address": "1060 W Addison St",
+      "city": "Chicago",
+      "region": "Illinois",
+      "country": "United States",
+      "latitude": 41.9484,
+      "longitude": -87.6553
+    },
+    {
+      "venueId": "SLV-02673",
+      "masterName": "Rate Field",
+      "aliases": [
+        "Comiskey Park",
+        "Comiskey Park II",
+        "New Comiskey Park",
+        "U.S. Cellular Field",
+        "US Cellular Field",
+        "Guaranteed Rate Field"
+      ],
+      "nameHistory": [
+        {
+          "name": "Comiskey Park",
+          "startDate": "1991-04-18",
+          "endDate": "2003-01-30"
+        },
+        {
+          "name": "U.S. Cellular Field",
+          "startDate": "2003-01-31",
+          "endDate": "2016-10-31"
+        },
+        {
+          "name": "Guaranteed Rate Field",
+          "startDate": "2016-11-01",
+          "endDate": "2024-12-17"
+        },
+        {
+          "name": "Rate Field",
+          "startDate": "2024-12-18",
+          "endDate": null
+        }
+      ],
+      "address": "333 W 35th St",
+      "city": "Chicago",
+      "region": "Illinois",
+      "country": "United States",
+      "latitude": 41.8299,
+      "longitude": -87.6338
     }
   ]
 }
