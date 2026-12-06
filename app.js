@@ -565,11 +565,91 @@ function getStatsEvents() {
     .filter(s => !isEventHidden(s));
 }
 
+function getEventVenueStatsInfo(event) {
+  const databaseVenue = findVenueDatabaseRecord(
+    event.v,
+    event.venueId
+  );
+
+  if (databaseVenue) {
+    return {
+      key: databaseVenue.venueId,
+      name: databaseVenue.masterName,
+      city: databaseVenue.city || "",
+      region: databaseVenue.region || "",
+      country: databaseVenue.country || "",
+      location: [
+        databaseVenue.city,
+        databaseVenue.region
+      ].filter(Boolean).join(", ")
+    };
+  }
+
+  const venueParts = extractVenueLocation(event.v);
+  const region = extractRegionFromLocation(venueParts.location);
+  const country = extractCountryFromLocation(venueParts.location);
+
+  return {
+    key: null,
+    name: venueParts.name || "Unknown Venue",
+    city: venueParts.location.split(",")[0].trim(),
+    region: region,
+    country: country === "Unknown" ? "" : country,
+    location: venueParts.location
+  };
+}
+
+function countEventVenues(events) {
+  const counts = new Map();
+
+  events.forEach(event => {
+    const venue = getEventVenueStatsInfo(event);
+
+    if (!venue.key) return;
+
+    if (!counts.has(venue.key)) {
+      counts.set(venue.key, {
+        name: venue.name,
+        location: venue.location,
+        count: 0
+      });
+    }
+
+    counts.get(venue.key).count++;
+  });
+
+  const venues = Array.from(counts.values());
+
+  return Object.fromEntries(
+    venues.map(venue => {
+      const duplicateName = venues.some(other =>
+        other !== venue &&
+        other.name === venue.name
+      );
+
+      const label = duplicateName
+        ? `${venue.name} · ${venue.location}`
+        : venue.name;
+
+      return [label, venue.count];
+    })
+  );
+}
+
 function updateStats(a) {
   document.getElementById("sT").textContent = a.length;
-  document.getElementById("sC").textContent = a.filter(s => s.t === "cancelled").length;
-  document.getElementById("sV").textContent = new Set(a.map(s => normalizeVenueName(s.v))).size;
-  document.getElementById("sY").textContent = new Set(a.map(s => s.y)).size;
+
+  document.getElementById("sC").textContent =
+    a.filter(s => s.t === "cancelled").length;
+
+  document.getElementById("sV").textContent =
+    new Set(
+      a.map(s => getEventVenueStatsInfo(s).key)
+        .filter(Boolean)
+    ).size;
+
+  document.getElementById("sY").textContent =
+    new Set(a.map(s => s.y)).size;
 }
 
 function updateHeaderLogo() {
@@ -1671,9 +1751,18 @@ function renderOverallStats() {
   if (!target) return;
 
   const visible = getStatsEvents();
-const venueCounts = countItems(visible.map(e => extractVenueLocation(e.v).name));
-const regionCounts = countItems(visible.map(e => extractRegionFromLocation(extractVenueLocation(e.v).location)).filter(Boolean));
-const countryCounts = countItems(visible.map(e => extractCountryFromLocation(extractVenueLocation(e.v).location)).filter(c => c !== "Unknown"));
+
+  const venueCounts = countEventVenues(visible);
+
+  const regionCounts = countItems(
+    visible.map(e => getEventVenueStatsInfo(e).region)
+      .filter(Boolean)
+  );
+
+  const countryCounts = countItems(
+    visible.map(e => getEventVenueStatsInfo(e).country)
+      .filter(Boolean)
+  );
 
 const categoryCounts = {
   Concerts: visible.filter(e => e.t === "concert").length,
