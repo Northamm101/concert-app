@@ -816,8 +816,32 @@
       "city": "Winnipeg",
       "region": "Manitoba",
       "country": "Canada",
-      "latitude": 49.8966,
+            "latitude": 49.8966,
       "longitude": -97.0453
+    },
+    {
+      "venueId": "SLV-08675",
+      "masterName": "Centennial Concert Hall",
+      "aliases": [],
+      "address": "555 Main Street",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.89942,
+      "longitude": -97.13708
+    },
+    {
+      "venueId": "SLV-08676",
+      "masterName": "Blue Note Park",
+      "aliases": [
+        "Blue Note Park Winnipeg"
+      ],
+      "address": "220 Main Street",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.89135,
+      "longitude": -97.13679
     }
   ]
 }
