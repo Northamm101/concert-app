@@ -530,8 +530,46 @@
       "city": "Las Vegas",
       "region": "Nevada",
       "country": "United States",
-      "latitude": 36.10583,
+            "latitude": 36.10583,
       "longitude": -115.20222
+    },
+    {
+      "venueId": "SLV-05134",
+      "masterName": "Resorts World Theatre",
+      "aliases": [
+        "Resorts World Las Vegas",
+        "Resorts World - Resorts World Theatre",
+        "Resorts World Theater"
+      ],
+      "nameHistory": [
+        {
+          "name": "Resorts World Theatre",
+          "startDate": "2021-12-01",
+          "endDate": null
+        }
+      ],
+      "address": "3000 S Las Vegas Blvd",
+      "city": "Las Vegas",
+      "region": "Nevada",
+      "country": "United States",
+      "latitude": 36.13540,
+      "longitude": -115.16670
+    },
+    {
+      "venueId": "SLV-05100",
+      "masterName": "Mat Franco Theater",
+      "aliases": [
+        "The LINQ",
+        "The LINQ - Mat Franco Theater",
+        "Mat Franco Theatre",
+        "Mat Franco Theater at The LINQ"
+      ],
+      "address": "3535 S Las Vegas Blvd",
+      "city": "Las Vegas",
+      "region": "Nevada",
+      "country": "United States",
+      "latitude": 36.1162,
+      "longitude": -115.1708
     }
   ]
 }
