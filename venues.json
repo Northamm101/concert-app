@@ -651,8 +651,19 @@
       "city": "Toronto",
       "region": "Ontario",
       "country": "Canada",
-      "latitude": 43.6332,
+            "latitude": 43.6332,
       "longitude": -79.4186
+    },
+    {
+      "venueId": "SLV-08607",
+      "masterName": "Fenway Park",
+      "aliases": [],
+      "address": "4 Jersey Street",
+      "city": "Boston",
+      "region": "Massachusetts",
+      "country": "United States",
+      "latitude": 42.3467,
+      "longitude": -71.0972
     }
   ]
 }
