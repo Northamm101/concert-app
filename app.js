@@ -899,6 +899,220 @@ function findVenueDatabaseRecord(venueString, venueId = null) {
   return matches.length === 1 ? matches[0] : null;
 }
 
+function normalizeVenueSearchText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function searchVenueDatabase(query) {
+  const search = normalizeVenueSearchText(query);
+
+  if (search.length < 2) return [];
+
+  const matches = venueDatabase.map(venue => {
+    const names = [
+      venue.masterName,
+      ...(venue.aliases || []),
+      ...(venue.nameHistory || []).map(period => period.name)
+    ].filter(Boolean);
+
+    const normalizedNames = names.map(normalizeVenueSearchText);
+
+    const searchableText = normalizeVenueSearchText([
+      ...names,
+      venue.city,
+      venue.region,
+      venue.country
+    ].filter(Boolean).join(" "));
+
+    let score = 0;
+
+    if (normalizedNames.includes(search)) {
+      score = 3;
+    } else if (normalizedNames.some(name => name.startsWith(search))) {
+      score = 2;
+    } else if (searchableText.includes(search)) {
+      score = 1;
+    }
+
+    return { venue, score };
+  });
+
+  return matches
+    .filter(match => match.score > 0)
+    .sort((a, b) =>
+      b.score - a.score ||
+      a.venue.masterName.localeCompare(b.venue.masterName)
+    )
+    .slice(0, 10)
+    .map(match => match.venue);
+}
+
+function hideVenueSuggestions() {
+  const suggestions = document.getElementById("aeVenueSuggestions");
+
+  if (!suggestions) return;
+
+  suggestions.innerHTML = "";
+  suggestions.style.display = "none";
+}
+
+function clearVenueSelection() {
+  document.getElementById("aeVenueId").value = "";
+
+  const status = document.getElementById("aeVenueStatus");
+  status.textContent = "";
+  status.style.display = "none";
+
+  document.getElementById("aeLocation").readOnly = false;
+}
+
+function renderVenueSuggestions() {
+  const input = document.getElementById("aeVenue");
+  const suggestions = document.getElementById("aeVenueSuggestions");
+
+  hideVenueSuggestions();
+
+  if (input.value.trim().length < 2) return;
+
+  const matches = searchVenueDatabase(input.value);
+
+  suggestions.style.display = "block";
+
+  if (!matches.length) {
+    const message = document.createElement("div");
+    message.className = "venue-no-results";
+    message.textContent =
+      "No matching venue. You can enter the venue and location manually.";
+
+    suggestions.appendChild(message);
+    return;
+  }
+
+  matches.forEach(venue => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "venue-suggestion-item";
+
+    button.style.display = "block";
+    button.style.width = "100%";
+    button.style.textAlign = "left";
+    button.style.padding = "10px";
+    button.style.marginBottom = "4px";
+
+    const name = document.createElement("strong");
+    name.textContent = venue.masterName;
+
+    const location = document.createElement("div");
+    location.textContent = [
+      venue.city,
+      venue.region,
+      venue.country
+    ].filter(Boolean).join(", ");
+
+    button.appendChild(name);
+    button.appendChild(location);
+
+    if (venue.aliases && venue.aliases.length) {
+      const aliases = document.createElement("small");
+      aliases.textContent = "Also known as: " + venue.aliases.join(", ");
+      button.appendChild(aliases);
+    }
+
+    button.addEventListener("click", () => {
+      selectVenueFromDatabase(venue.venueId);
+    });
+
+    suggestions.appendChild(button);
+  });
+}
+
+function selectVenueFromDatabase(venueId) {
+  const venue = venueDatabase.find(record =>
+    record.venueId === venueId
+  );
+
+  if (!venue) return;
+
+  document.getElementById("aeVenueId").value = venue.venueId;
+  document.getElementById("aeVenue").value = venue.masterName;
+
+  const location = document.getElementById("aeLocation");
+
+  location.value = [
+    venue.city,
+    venue.region
+  ].filter(Boolean).join(", ");
+
+  location.readOnly = true;
+
+  hideVenueSuggestions();
+  updateSelectedVenueStatus();
+}
+
+function updateSelectedVenueStatus() {
+  const venueId = document.getElementById("aeVenueId").value;
+  const dateValue = document.getElementById("aeDate").value;
+  const status = document.getElementById("aeVenueStatus");
+
+  const venue = venueDatabase.find(record =>
+    record.venueId === venueId
+  );
+
+  if (!venue) {
+    status.textContent = "";
+    status.style.display = "none";
+    return;
+  }
+
+  status.style.display = "block";
+
+  if (!dateValue) {
+    status.textContent =
+      "✓ Venue matched — " + venue.masterName;
+    return;
+  }
+
+  const historicalName = getHistoricalVenueName(
+    venue,
+    { isoDate: dateValue },
+    venue.masterName
+  );
+
+  status.textContent =
+    historicalName === "⚠ Venue/date needs review"
+      ? historicalName
+      : "✓ Venue matched — Event-date name: " + historicalName;
+}
+
+function initializeVenueSearch() {
+  const input = document.getElementById("aeVenue");
+  const date = document.getElementById("aeDate");
+
+  if (!input || !date) return;
+
+  input.addEventListener("input", () => {
+    const hadSelection =
+      document.getElementById("aeVenueId").value !== "";
+
+    clearVenueSelection();
+
+    if (hadSelection) {
+      document.getElementById("aeLocation").value = "";
+    }
+
+    renderVenueSuggestions();
+  });
+
+  date.addEventListener("change", () => {
+    updateSelectedVenueStatus();
+  });
+}
+
 function getHistoricalVenueName(databaseVenue, event, fallbackName) {
   if (
     !databaseVenue ||
@@ -2059,6 +2273,10 @@ function clearAddEventForm() {
   document.getElementById("aeVenue").value = "";
   document.getElementById("aeLocation").value = "";
   document.getElementById("aeTag").value = "";
+
+  clearVenueSelection();
+  hideVenueSuggestions();
+
   updateAddEventForm();
 }
 
@@ -2436,6 +2654,7 @@ document.getElementById("addEventOverlay").addEventListener("click", e => {
 updateHeaderLogo();
 setAddEventHeading();
 updateAddEventForm();
+initializeVenueSearch();
 
 loadVenueDatabase().then(() => {
   render();
