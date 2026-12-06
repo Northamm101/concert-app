@@ -760,8 +760,8 @@
       "city": "Minnedosa",
       "region": "Manitoba",
       "country": "Canada",
-      "latitude": null,
-      "longitude": null
+            "latitude": 50.26908,
+      "longitude": -99.8221125
     }
   ]
 }
