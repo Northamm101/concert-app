@@ -870,8 +870,39 @@
       "city": "Winnipeg",
       "region": "Manitoba",
       "country": "Canada",
-      "latitude": 49.90043,
+            "latitude": 49.90043,
       "longitude": -97.13663
+    },
+    {
+      "venueId": "SLV-08679",
+      "masterName": "The Zoo",
+      "aliases": [
+        "The Zoo (Bar)",
+        "The Zoo Nightclub",
+        "The Zoo at Osborne Village Inn"
+      ],
+      "address": "160 Osborne Street (former site)",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.87728,
+      "longitude": -97.14389
+    },
+    {
+      "venueId": "SLV-08680",
+      "masterName": "University Centre – Multipurpose Room",
+      "aliases": [
+        "University of Manitoba",
+        "University Centre Multipurpose Room",
+        "UMSU University Centre Multipurpose Room",
+        "University Centre Multi-Purpose Room"
+      ],
+      "address": "65 Chancellors Circle",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.80939,
+      "longitude": -97.13454
     }
   ]
 }
