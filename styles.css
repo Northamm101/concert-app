@@ -1699,3 +1699,31 @@ body::after{
   z-index:10000;
   pointer-events:none;
 }
+
+/* =========================
+   SceneLynx search field contrast fix
+========================= */
+
+.search-input{
+  color:#fff7ef !important;
+  -webkit-text-fill-color:#fff7ef;
+  caret-color:#efbc57;
+}
+
+.search-input::placeholder{
+  color:#dcc2ad !important;
+  -webkit-text-fill-color:#dcc2ad;
+  opacity:1;
+}
+
+.search-icon{
+  color:#dcc2ad !important;
+}
+
+/* =========================
+   SceneLynx empty card contrast fix
+========================= */
+
+.coming-card{
+  color:#dcc2ad !important;
+}
