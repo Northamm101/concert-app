@@ -2209,14 +2209,13 @@ function renderSportTypeStats(type, targetId) {
     events = getStatsEvents().filter(e => getSportEventsByType(type).includes(e));
   }
 
-  const leagueCounts = {};
+    const leagueCounts = {};
   const teamCounts = {};
-  const venueCounts = {};
+  const venueCounts = countEventVenues(events);
   const eventTypeCounts = {};
 
   events.forEach(e => {
     const details = getResolvedSportDetails(e);
-    const venueName = extractVenueLocation(e.v).name;
 
     if (type === "curling") {
       if (e.eventType) eventTypeCounts[e.eventType] = (eventTypeCounts[e.eventType] || 0) + 1;
@@ -2225,8 +2224,6 @@ function renderSportTypeStats(type, targetId) {
       if (details?.homeTeam) teamCounts[details.homeTeam] = (teamCounts[details.homeTeam] || 0) + 1;
       if (details?.awayTeam) teamCounts[details.awayTeam] = (teamCounts[details.awayTeam] || 0) + 1;
     }
-
-    if (venueName) venueCounts[venueName] = (venueCounts[venueName] || 0) + 1;
   });
 
   if (type === "curling") {
@@ -2261,7 +2258,7 @@ function renderWrestlingStats() {
   if (!target) return;
 
   const events = getStatsEvents().filter(e => e.t === "wrestling");
-  const venueCounts = countItems(events.map(e => extractVenueLocation(e.v).name));
+  const venueCounts = countEventVenues(events);
   const promotionCounts = {};
 
   events.forEach(e => {
