@@ -610,8 +610,8 @@ function renderUpcoming(events) {
         <div class="up-date">${s.d}</div>
         <div class="up-artist">${s.a}</div>
         <div class="up-openers">${s.o || ""}</div>
-        <div class="up-venue">${extractVenueLocation(s.v).name}</div>
-        <div class="up-location">${extractVenueLocation(s.v).location || ""}</div>
+        <div class="up-venue">${getEventVenueDisplay(s).name}</div>
+        <div class="up-location">${getEventVenueDisplay(s).location || ""}</div>
         <div class="up-footer">
           <div class="up-actions">
             <button class="up-btn primary" onclick="switchScreen('map')">Map</button>
@@ -674,7 +674,7 @@ function render() {
       <div class="gig-info">
         <div class="gig-artist">${s.a}</div>
         ${s.o ? `<div class="gig-openers">${s.o}</div>` : ""}
-        <div class="gig-meta">${s.d} · ${extractVenueLocation(s.v).name}</div>
+        <div class="gig-meta">${s.d} · ${getEventVenueDisplay(s).name}</div>
         <div class="gig-tags">${s.tags.map(t => `<span class="tag ${t[0]}">${t[1]}</span>`).join("")}</div>
       </div>
       <div class="gig-right">
@@ -715,7 +715,9 @@ function openModal(s, num) {
   document.getElementById("mpej").style.opacity = "1";
   document.getElementById("mTitle").textContent = s.a;
   document.getElementById("mSub").textContent = s.o || "";
-  document.getElementById("mVenue").textContent = `${s.d} · ${extractVenueLocation(s.v).name}${extractVenueLocation(s.v).location ? " · " + extractVenueLocation(s.v).location : ""}`;
+  const eventVenue = getEventVenueDisplay(s);
+
+  document.getElementById("mVenue").textContent = `${s.d} · ${eventVenue.name}${eventVenue.location ? " · " + eventVenue.location : ""}`;
   document.getElementById("mPoster").style.background = `linear-gradient(135deg,${s.g})`;
 
   const mi = document.getElementById("mpi");
@@ -773,7 +775,7 @@ function openModal(s, num) {
     <div class="msec">
       <div class="msec-title">Event Details</div>
       <div class="irow"><span class="ikey">Date</span><span class="ival">${s.d}</span></div>
-      <div class="irow"><span class="ikey">Venue</span><span class="ival">${extractVenueLocation(s.v).name}${extractVenueLocation(s.v).location ? " · " + extractVenueLocation(s.v).location : ""}</span></div>
+            <div class="irow"><span class="ikey">Venue</span><span class="ival">${eventVenue.name}${eventVenue.location ? " · " + eventVenue.location : ""}</span></div>
       ${s.o ? `<div class="irow"><span class="ikey">Support</span><span class="ival">${s.o}</span></div>` : ""}
       <div class="irow"><span class="ikey">Category</span><span class="ival">${tl[s.t] || s.t}</span></div>
       ${sportTypeRow}
@@ -1140,6 +1142,37 @@ function getHistoricalVenueName(databaseVenue, event, fallbackName) {
   });
 
   return match ? match.name : "⚠ Venue/date needs review";
+}
+
+function getEventVenueDisplay(event) {
+  const originalVenue = String(event.v || "");
+  const parts = originalVenue.split("·").map(p => p.trim());
+
+  const databaseVenue = findVenueDatabaseRecord(
+    originalVenue,
+    event.venueId
+  );
+
+  if (!databaseVenue) {
+    return {
+      name: parts[0] || "Unknown Venue",
+      location: parts[1] || ""
+    };
+  }
+
+  const historicalName = getHistoricalVenueName(
+    databaseVenue,
+    event,
+    parts[0] || databaseVenue.masterName
+  );
+
+  return {
+    name: historicalName,
+    location: [
+      databaseVenue.city,
+      databaseVenue.region
+    ].filter(Boolean).join(", ")
+  };
 }
 
 function getVenueGroups() {
