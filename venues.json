@@ -600,8 +600,25 @@
       "city": "Las Vegas",
       "region": "Nevada",
       "country": "United States",
-      "latitude": 36.11222,
+            "latitude": 36.11222,
       "longitude": -115.17067
+    },
+    {
+      "venueId": "SLV-05112",
+      "masterName": "David Copperfield Theater",
+      "aliases": [
+        "MGM Grand",
+        "MGM Grand - David Copperfield Theater",
+        "David Copperfield Theatre",
+        "Hollywood Theatre",
+        "Hollywood Theater"
+      ],
+      "address": "3799 S Las Vegas Blvd",
+      "city": "Las Vegas",
+      "region": "Nevada",
+      "country": "United States",
+      "latitude": 36.1025,
+      "longitude": -115.1696
     }
   ]
 }
