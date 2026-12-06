@@ -707,8 +707,29 @@
       "city": "Tampa",
       "region": "Florida",
       "country": "United States",
-      "latitude": 27.9427,
+            "latitude": 27.9427,
       "longitude": -82.4518
+    },
+    {
+      "venueId": "SLV-08670",
+      "masterName": "Southeast Event Centre",
+      "aliases": [
+        "Southeast Event Center",
+        "South East Event Centre"
+      ],
+      "nameHistory": [
+        {
+          "name": "Southeast Event Centre",
+          "startDate": "2025-03-14",
+          "endDate": null
+        }
+      ],
+      "address": "321 Elmdale Street",
+      "city": "Steinbach",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.5268,
+      "longitude": -96.6810
     }
   ]
 }
