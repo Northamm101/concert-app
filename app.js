@@ -2010,17 +2010,26 @@ function renderTheatreStats() {
     return !hasCirqueTag;
   });
 
-  const venueCounts = countItems(events.map(e => extractVenueLocation(e.v).name));
-  const cityCounts = countItems(events.map(e => extractVenueLocation(e.v).location).filter(Boolean));
+    const venueCounts = countEventVenues(events);
+
+  const cityCounts = countItems(
+    events.map(e => getEventVenueStatsInfo(e).location)
+      .filter(Boolean)
+  );
+
   const showCounts = countItems(events.map(e => e.a).filter(Boolean));
 
   const outOfProvinceCount = events.filter(e => {
-    const region = extractRegionFromLocation(extractVenueLocation(e.v).location).toUpperCase();
-    return region && region !== "MB";
+    const venue = getEventVenueStatsInfo(e);
+    const region = venue.region.toUpperCase();
+
+    return region && !["MB", "MANITOBA"].includes(region);
   }).length;
 
   const internationalCount = events.filter(e => {
-    return extractCountryFromLocation(extractVenueLocation(e.v).location) !== "Canada";
+    const country = getEventVenueStatsInfo(e).country;
+
+    return country && country !== "Canada";
   }).length;
 
   target.innerHTML = `
@@ -2059,17 +2068,26 @@ function renderCirqueStats() {
       e.tags.some(tag => String(tag[1] || "").toLowerCase() === "cirque");
   });
 
-  const venueCounts = countItems(events.map(e => extractVenueLocation(e.v).name));
-  const cityCounts = countItems(events.map(e => extractVenueLocation(e.v).location).filter(Boolean));
+    const venueCounts = countEventVenues(events);
+
+  const cityCounts = countItems(
+    events.map(e => getEventVenueStatsInfo(e).location)
+      .filter(Boolean)
+  );
+
   const showCounts = countItems(events.map(e => e.a).filter(Boolean));
 
   const outOfProvinceCount = events.filter(e => {
-    const region = extractRegionFromLocation(extractVenueLocation(e.v).location).toUpperCase();
-    return region && region !== "MB";
+    const venue = getEventVenueStatsInfo(e);
+    const region = venue.region.toUpperCase();
+
+    return region && !["MB", "MANITOBA"].includes(region);
   }).length;
 
   const internationalCount = events.filter(e => {
-    return extractCountryFromLocation(extractVenueLocation(e.v).location) !== "Canada";
+    const country = getEventVenueStatsInfo(e).country;
+
+    return country && country !== "Canada";
   }).length;
 
   target.innerHTML = `
@@ -2101,18 +2119,26 @@ function renderKidsStats() {
   const target = document.getElementById("statsEntertainmentKidsContent");
   if (!target) return;
 
-  const events = getStatsEvents().filter(e => e.t === "kids");
-  const venueCounts = countItems(events.map(e => extractVenueLocation(e.v).name));
-  const cityCounts = countItems(events.map(e => extractVenueLocation(e.v).location).filter(Boolean));
+    const venueCounts = countEventVenues(events);
+
+  const cityCounts = countItems(
+    events.map(e => getEventVenueStatsInfo(e).location)
+      .filter(Boolean)
+  );
+
   const showCounts = countItems(events.map(e => e.a).filter(Boolean));
 
   const outOfProvinceCount = events.filter(e => {
-    const region = extractRegionFromLocation(extractVenueLocation(e.v).location).toUpperCase();
-    return region && region !== "MB";
+    const venue = getEventVenueStatsInfo(e);
+    const region = venue.region.toUpperCase();
+
+    return region && !["MB", "MANITOBA"].includes(region);
   }).length;
 
   const internationalCount = events.filter(e => {
-    return extractCountryFromLocation(extractVenueLocation(e.v).location) !== "Canada";
+    const country = getEventVenueStatsInfo(e).country;
+
+    return country && country !== "Canada";
   }).length;
 
   target.innerHTML = `
@@ -2145,8 +2171,14 @@ function renderCancelledStats() {
   if (!target) return;
 
   const events = getStatsEvents().filter(e => e.t === "cancelled");
-  const venueCounts = countItems(events.map(e => extractVenueLocation(e.v).name));
-  const cityCounts = countItems(events.map(e => extractVenueLocation(e.v).location).filter(Boolean));
+
+  const venueCounts = countEventVenues(events);
+
+  const cityCounts = countItems(
+    events.map(e => getEventVenueStatsInfo(e).location)
+      .filter(Boolean)
+  );
+
   const eventCounts = countItems(events.map(e => e.a).filter(Boolean));
 
   target.innerHTML = `
