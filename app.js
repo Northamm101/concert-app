@@ -1286,94 +1286,65 @@ function getVenueGroups() {
   const groups = {};
 
   getVisibleEvents().forEach(event => {
-    const originalVenue = event.v.split("·")[0].trim();
-    const venueParts = extractVenueLocation(event.v);
-
     const databaseVenue = findVenueDatabaseRecord(
       event.v,
       event.venueId
     );
 
+    if (!databaseVenue) return;
+
+    const venueKey = databaseVenue.venueId;
+
+    const originalVenue = String(event.v || "")
+      .split("·")[0]
+      .trim();
+
     const historicalVenueName = getHistoricalVenueName(
       databaseVenue,
       event,
-      originalVenue
+      originalVenue || databaseVenue.masterName
     );
 
-    const venueKey = databaseVenue
-      ? databaseVenue.venueId
-      : normalizeVenueName(event.v);
-
     if (!groups[venueKey]) {
-      let displayName;
-      let location;
-      let coords;
-
-      if (databaseVenue) {
-        displayName = databaseVenue.masterName;
-
-        location = [
-          databaseVenue.city,
-          databaseVenue.region
-        ]
-          .filter(Boolean)
-          .join(", ");
-
-        if (
-          Number.isFinite(databaseVenue.latitude) &&
-          Number.isFinite(databaseVenue.longitude)
-        ) {
-          coords = {
-            lat: databaseVenue.latitude,
-            lng: databaseVenue.longitude
-          };
-        } else {
-          coords = null;
-        }
-      } else {
-        const legacyVenueKey = normalizeVenueName(event.v);
-
-        displayName = titleCase(legacyVenueKey);
-        location = venueParts.location;
-        coords = VENUE_COORDS[legacyVenueKey] || null;
-      }
+      const hasCoordinates =
+        Number.isFinite(databaseVenue.latitude) &&
+        Number.isFinite(databaseVenue.longitude);
 
       groups[venueKey] = {
         key: venueKey,
-        displayName,
-        location,
-        coords,
+        displayName: databaseVenue.masterName,
+        location: [
+          databaseVenue.city,
+          databaseVenue.region
+        ].filter(Boolean).join(", "),
+        coords: hasCoordinates
+          ? {
+              lat: databaseVenue.latitude,
+              lng: databaseVenue.longitude
+            }
+          : null,
         events: [],
         historicalNames: {},
-        venueId: databaseVenue ? databaseVenue.venueId : null
+        venueId: databaseVenue.venueId
       };
     }
 
     groups[venueKey].events.push(event);
 
     if (!groups[venueKey].historicalNames[historicalVenueName]) {
-  groups[venueKey].historicalNames[historicalVenueName] = [];
-}
+      groups[venueKey].historicalNames[historicalVenueName] = [];
+    }
 
-groups[venueKey].historicalNames[historicalVenueName].push(event);
-  });
-
-  Object.values(groups).forEach(group => {
-    if (group.venueId) return;
-
-    if (group.key === "CANADA LIFE CENTRE") group.displayName = "Canada Life Centre";
-    if (group.key === "SASKTEL CENTRE") group.displayName = "SaskTel Centre";
-    if (group.key === "MALL OF AMERICA FIELD") group.displayName = "Mall of America Field";
-    if (group.key === "ALERUS CENTER") group.displayName = "Alerus Center";
-    if (group.key === "RBC CONVENTION CENTRE") group.displayName = "RBC Convention Centre";
-    if (group.key === "PRINCESS AUTO STADIUM") group.displayName = "Princess Auto Stadium";
+    groups[venueKey].historicalNames[historicalVenueName].push(event);
   });
 
   return Object.values(groups)
     .filter(group => group.coords)
-    .sort((a, b) => b.events.length - a.events.length || a.displayName.localeCompare(b.displayName));
+    .sort((a, b) =>
+      b.events.length - a.events.length ||
+      a.displayName.localeCompare(b.displayName)
+    );
 }
-
 let gigbookLeafletMap = null;
 let gigbookLeafletMarkers = null;
 
