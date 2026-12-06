@@ -1843,9 +1843,9 @@ const yearCounts = countItems(
     const country = getEventVenueStatsInfo(e).country;
 
     return country && country !== "Canada";
-  }).length;
+   }).length;
 
-  target.innerHTML = ``
+  target.innerHTML = `
   <div class="stat-box">
     <div class="stat-box-title">Total Concerts</div>
     <div class="stat-box-value">${events.length}</div>
