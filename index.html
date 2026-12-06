@@ -434,14 +434,40 @@
             </div>
           </div>
 
-          <label class="form-label">Date</label>
+                    <label class="form-label" for="aeDate">Date</label>
           <input id="aeDate" class="form-input" type="date">
 
-          <label class="form-label">Venue</label>
-          <input id="aeVenue" class="form-input" type="text" placeholder="Enter venue name">
+          <label class="form-label" for="aeVenue">Venue</label>
+          <input
+            id="aeVenue"
+            class="form-input"
+            type="text"
+            placeholder="Search or enter venue name"
+            autocomplete="off"
+          >
 
-          <label class="form-label">City, Region</label>
-          <input id="aeLocation" class="form-input" type="text" placeholder="Enter city, region">
+          <input id="aeVenueId" type="hidden" value="">
+
+          <div
+            id="aeVenueSuggestions"
+            class="venue-suggestions"
+            style="display:none;"
+          ></div>
+
+          <div
+            id="aeVenueStatus"
+            class="venue-selection-status"
+            role="status"
+            style="display:none;"
+          ></div>
+
+          <label class="form-label" for="aeLocation">City, Region</label>
+          <input
+            id="aeLocation"
+            class="form-input"
+            type="text"
+            placeholder="Enter city, region"
+          >
 
           <label class="form-label">Tag</label>
           <input id="aeTag" class="form-input" type="text" placeholder="Optional tag">
