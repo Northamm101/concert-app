@@ -347,8 +347,36 @@
       "city": "Minneapolis",
       "region": "Minnesota",
       "country": "United States",
-      "latitude": 44.9817,
+            "latitude": 44.9817,
       "longitude": -93.2776
+    },
+    {
+      "venueId": "SLV-08665",
+      "masterName": "Maturi Pavilion",
+      "aliases": [
+        "Sports Pavilion",
+        "Joel Maturi University Sports Pavilion",
+        "Joel Maturi Sports Pavilion",
+        "Maturi Sports Pavilion"
+      ],
+      "nameHistory": [
+        {
+          "name": "Sports Pavilion",
+          "startDate": "1993-01-01",
+          "endDate": "2017-07-31"
+        },
+        {
+          "name": "Maturi Pavilion",
+          "startDate": "2017-08-01",
+          "endDate": null
+        }
+      ],
+      "address": "1925 University Avenue SE",
+      "city": "Minneapolis",
+      "region": "Minnesota",
+      "country": "United States",
+      "latitude": 44.9773,
+      "longitude": -93.2290
     }
   ]
 }
