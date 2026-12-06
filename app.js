@@ -871,10 +871,21 @@ function toast(m) {
   t._t = setTimeout(() => t.classList.remove("show"), 2500);
 }
 
-function findVenueDatabaseRecord(venueString) {
-  const originalName = venueString.split("·")[0].trim().toLowerCase();
+function findVenueDatabaseRecord(venueString, venueId = null) {
+  if (venueId) {
+    return venueDatabase.find(venue =>
+      venue.venueId === venueId
+    ) || null;
+  }
 
-  return venueDatabase.find(venue => {
+  const originalName = String(venueString || "")
+    .split("·")[0]
+    .trim()
+    .toLowerCase();
+
+  if (!originalName) return null;
+
+  const matches = venueDatabase.filter(venue => {
     const names = [
       venue.masterName,
       ...(Array.isArray(venue.aliases) ? venue.aliases : [])
@@ -883,7 +894,9 @@ function findVenueDatabaseRecord(venueString) {
       .map(name => String(name).trim().toLowerCase());
 
     return names.includes(originalName);
-  }) || null;
+  });
+
+  return matches.length === 1 ? matches[0] : null;
 }
 
 function getHistoricalVenueName(databaseVenue, event, fallbackName) {
@@ -920,15 +933,18 @@ function getVenueGroups() {
 
   getVisibleEvents().forEach(event => {
     const originalVenue = event.v.split("·")[0].trim();
-const venueParts = extractVenueLocation(event.v);
+    const venueParts = extractVenueLocation(event.v);
 
-const databaseVenue = findVenueDatabaseRecord(event.v);
+    const databaseVenue = findVenueDatabaseRecord(
+      event.v,
+      event.venueId
+    );
 
-const historicalVenueName = getHistoricalVenueName(
-  databaseVenue,
-  event,
-  originalVenue
-);
+    const historicalVenueName = getHistoricalVenueName(
+      databaseVenue,
+      event,
+      originalVenue
+    );
 
     const venueKey = databaseVenue
       ? databaseVenue.venueId
