@@ -760,8 +760,64 @@
       "city": "Minnedosa",
       "region": "Manitoba",
       "country": "Canada",
-            "latitude": 50.26908,
+             "latitude": 50.26908,
       "longitude": -99.8221125
+    },
+    {
+      "venueId": "SLV-08673",
+      "masterName": "Burton Cummings Theatre",
+      "aliases": [
+        "Burton Cummings Theater",
+        "Burton Cummings Theatre for the Performing Arts",
+        "The Burt",
+        "Walker Theatre",
+        "Walker Theater",
+        "Odeon Cinema",
+        "Odeon Theatre"
+      ],
+      "nameHistory": [
+        {
+          "name": "Walker Theatre",
+          "startDate": "1907-02-18",
+          "endDate": "1933-12-31"
+        },
+        {
+          "name": "Odeon Cinema",
+          "startDate": "1945-01-01",
+          "endDate": "1991-02-28"
+        },
+        {
+          "name": "Walker Theatre",
+          "startDate": "1991-03-01",
+          "endDate": "2002-07-31"
+        },
+        {
+          "name": "Burton Cummings Theatre",
+          "startDate": "2002-08-01",
+          "endDate": null
+        }
+      ],
+      "address": "364 Smith Street",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.89571,
+      "longitude": -97.14338
+    },
+    {
+      "venueId": "SLV-08674",
+      "masterName": "Club Regent Event Centre",
+      "aliases": [
+        "Club Regent Event Center",
+        "Event Centre at Club Regent Casino",
+        "Club Regent Casino Event Centre"
+      ],
+      "address": "1425 Regent Avenue West",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.8966,
+      "longitude": -97.0453
     }
   ]
 }
