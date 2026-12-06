@@ -489,8 +489,49 @@
       "city": "Fargo",
       "region": "North Dakota",
       "country": "United States",
-      "latitude": 46.9007,
+            "latitude": 46.9007,
       "longitude": -96.8003
+    },
+    {
+      "venueId": "SLV-05142",
+      "masterName": "T-Mobile Arena",
+      "aliases": [
+        "T Mobile Arena",
+        "TMobile Arena"
+      ],
+      "nameHistory": [
+        {
+          "name": "T-Mobile Arena",
+          "startDate": "2016-04-06",
+          "endDate": null
+        }
+      ],
+      "address": "3780 S Las Vegas Blvd",
+      "city": "Las Vegas",
+      "region": "Nevada",
+      "country": "United States",
+      "latitude": 36.1029,
+      "longitude": -115.1784
+    },
+    {
+      "venueId": "SLV-05122",
+      "masterName": "Orleans Arena",
+      "aliases": [
+        "The Orleans Arena"
+      ],
+      "nameHistory": [
+        {
+          "name": "Orleans Arena",
+          "startDate": "2003-01-01",
+          "endDate": null
+        }
+      ],
+      "address": "4500 West Tropicana Avenue",
+      "city": "Las Vegas",
+      "region": "Nevada",
+      "country": "United States",
+      "latitude": 36.10583,
+      "longitude": -115.20222
     }
   ]
 }
