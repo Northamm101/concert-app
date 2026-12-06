@@ -568,8 +568,40 @@
       "city": "Las Vegas",
       "region": "Nevada",
       "country": "United States",
-      "latitude": 36.1162,
+            "latitude": 36.1162,
       "longitude": -115.1708
+    },
+    {
+      "venueId": "SLV-08668",
+      "masterName": "LOVE Theatre",
+      "aliases": [
+        "LOVE Theater",
+        "The Beatles LOVE Theatre",
+        "Siegfried & Roy Theatre",
+        "Siegfried & Roy Theater"
+      ],
+      "address": "3400 S Las Vegas Blvd (former Mirage site)",
+      "city": "Las Vegas",
+      "region": "Nevada",
+      "country": "United States",
+      "latitude": 36.1211,
+      "longitude": -115.1753
+    },
+    {
+      "venueId": "SLV-08669",
+      "masterName": "Le Théâtre des Arts",
+      "aliases": [
+        "Le Theatre des Arts",
+        "Paris Theater",
+        "Paris Theatre",
+        "Le Theatre des Arts at Paris Las Vegas"
+      ],
+      "address": "3655 S Las Vegas Blvd",
+      "city": "Las Vegas",
+      "region": "Nevada",
+      "country": "United States",
+      "latitude": 36.11222,
+      "longitude": -115.17067
     }
   ]
 }
