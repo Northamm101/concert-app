@@ -728,8 +728,23 @@
       "city": "Steinbach",
       "region": "Manitoba",
       "country": "Canada",
-      "latitude": 49.5268,
+            "latitude": 49.5268,
       "longitude": -96.6810
+    },
+    {
+      "venueId": "SLV-08671",
+      "masterName": "Selkirk Recreation Complex",
+      "aliases": [
+        "Selkirk Recreational Complex",
+        "Selkirk Rec Complex",
+        "Selkirk Recreation Centre"
+      ],
+      "address": "180 Easton Drive",
+      "city": "Selkirk",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 50.160511,
+      "longitude": -96.889511
     }
   ]
 }
