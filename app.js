@@ -512,22 +512,49 @@ async function loadImg(s, cid, modal) {
   }
 }
 
+function getEventVenueSearchText(event) {
+  const databaseVenue = findVenueDatabaseRecord(
+    event.v,
+    event.venueId
+  );
+
+  if (!databaseVenue) {
+    return normalizeVenueSearchText(event.v);
+  }
+
+  return normalizeVenueSearchText([
+    event.v,
+    databaseVenue.masterName,
+    ...(databaseVenue.aliases || []),
+    ...(databaseVenue.nameHistory || []).map(
+      period => period.name
+    ),
+    databaseVenue.city,
+    databaseVenue.region,
+    databaseVenue.country
+  ].filter(Boolean).join(" "));
+}
+
 function getVisibleEvents() {
+  const q = normalizeVenueSearchText(cQ);
+
   return S
     .map(s => ensureEventHasId(s))
     .map(s => applyOverridesToEvent(s))
     .filter(s => !isEventHidden(s))
     .filter(s => {
       const tabMatch = cF === "all" || s.t === cF;
-      const q = cQ.trim().toLowerCase();
+
+      if (!tabMatch) return false;
+      if (!q) return true;
+
       const searchMatch =
-        !q ||
-        s.a.toLowerCase().includes(q) ||
-        s.v.toLowerCase().includes(q) ||
-        (s.o && s.o.toLowerCase().includes(q)) ||
+        normalizeVenueSearchText(s.a).includes(q) ||
+        getEventVenueSearchText(s).includes(q) ||
+        normalizeVenueSearchText(s.o).includes(q) ||
         String(s.y).includes(q);
 
-      return tabMatch && searchMatch;
+      return searchMatch;
     });
 }
 
