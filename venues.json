@@ -743,8 +743,25 @@
       "city": "Selkirk",
       "region": "Manitoba",
       "country": "Canada",
-      "latitude": 50.160511,
+            "latitude": 50.160511,
       "longitude": -96.889511
+    },
+    {
+      "venueId": "SLV-08672",
+      "masterName": "Minnedosa Lake Amphitheatre",
+      "aliases": [
+        "Minnedosa, MB",
+        "Minnedosa Lake Amphitheater",
+        "Classic Rock Weekend Festival Grounds",
+        "Little River Rockfest Grounds",
+        "Rockin' the Fields of Minnedosa"
+      ],
+      "address": "85176 Provincial Road 262",
+      "city": "Minnedosa",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": null,
+      "longitude": null
     }
   ]
 }
