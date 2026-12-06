@@ -2119,7 +2119,9 @@ function renderKidsStats() {
   const target = document.getElementById("statsEntertainmentKidsContent");
   if (!target) return;
 
-    const venueCounts = countEventVenues(events);
+  const events = getStatsEvents().filter(e => e.t === "kids");
+
+  const venueCounts = countEventVenues(events);
 
   const cityCounts = countItems(
     events.map(e => getEventVenueStatsInfo(e).location)
