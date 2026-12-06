@@ -1458,31 +1458,6 @@ function titleCase(text) {
     .join(" ");
 }
 
-function extractRegionFromLocation(location) {
-  if (!location) return "";
-  const parts = location.split(",").map(p => p.trim());
-  return parts.length > 1 ? parts[parts.length - 1] : "";
-}
-
-function extractCountryFromLocation(location) {
-  if (!location) return "Unknown";
-  const region = extractRegionFromLocation(location).toUpperCase();
-
-  const usStates = new Set([
-    "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD",
-    "MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC",
-    "SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC"
-  ]);
-
-  const canadaRegions = new Set([
-    "MB","ON","SK","AB","BC","QC","NB","NS","PE","NL","NT","NU","YT"
-  ]);
-
-  if (usStates.has(region)) return "United States";
-  if (canadaRegions.has(region)) return "Canada";
-  return "Unknown";
-}
-
 function countItems(items) {
   const counts = {};
   items.forEach(item => {
