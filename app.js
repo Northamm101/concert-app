@@ -1810,8 +1810,13 @@ function renderConcertStats() {
   if (!target) return;
 
   const events = getStatsEvents().filter(e => e.t === "concert");
-  const venueCounts = countItems(events.map(e => extractVenueLocation(e.v).name));
-  const cityCounts = countItems(events.map(e => extractVenueLocation(e.v).location).filter(Boolean));
+
+  const venueCounts = countEventVenues(events);
+
+  const cityCounts = countItems(
+    events.map(e => getEventVenueStatsInfo(e).location)
+      .filter(Boolean)
+  );
 
   const artistCounts = {};
 events.forEach(event => {
@@ -1827,16 +1832,20 @@ const yearCounts = countItems(
     .filter(Boolean)
 );
 
-const outOfProvinceCount = events.filter(e => {
-  const region = extractRegionFromLocation(extractVenueLocation(e.v).location).toUpperCase();
-  return region && region !== "MB";
-}).length;
+  const outOfProvinceCount = events.filter(e => {
+    const venue = getEventVenueStatsInfo(e);
+    const region = venue.region.toUpperCase();
 
-  const internationalCount = events.filter(e => {
-    return extractCountryFromLocation(extractVenueLocation(e.v).location) !== "Canada";
+    return region && !["MB", "MANITOBA"].includes(region);
   }).length;
 
-  target.innerHTML = `
+  const internationalCount = events.filter(e => {
+    const country = getEventVenueStatsInfo(e).country;
+
+    return country && country !== "Canada";
+  }).length;
+
+  target.innerHTML = ``
   <div class="stat-box">
     <div class="stat-box-title">Total Concerts</div>
     <div class="stat-box-value">${events.length}</div>
@@ -1871,8 +1880,13 @@ function renderFestivalStats() {
   if (!target) return;
 
   const events = getStatsEvents().filter(e => e.t === "festival");
-  const venueCounts = countItems(events.map(e => extractVenueLocation(e.v).name));
-  const cityCounts = countItems(events.map(e => extractVenueLocation(e.v).location).filter(Boolean));
+
+  const venueCounts = countEventVenues(events);
+
+  const cityCounts = countItems(
+    events.map(e => getEventVenueStatsInfo(e).location)
+      .filter(Boolean)
+  );
 
   const artistCounts = {};
   events.forEach(event => {
@@ -1881,13 +1895,17 @@ function renderFestivalStats() {
     });
   });
 
-  const outOfProvinceCount = events.filter(e => {
-    const region = extractRegionFromLocation(extractVenueLocation(e.v).location).toUpperCase();
-    return region && region !== "MB";
+      const outOfProvinceCount = events.filter(e => {
+    const venue = getEventVenueStatsInfo(e);
+    const region = venue.region.toUpperCase();
+
+    return region && !["MB", "MANITOBA"].includes(region);
   }).length;
 
   const internationalCount = events.filter(e => {
-    return extractCountryFromLocation(extractVenueLocation(e.v).location) !== "Canada";
+    const country = getEventVenueStatsInfo(e).country;
+
+    return country && country !== "Canada";
   }).length;
 
   target.innerHTML = `
@@ -1920,8 +1938,14 @@ function renderComedyStats() {
   if (!target) return;
 
   const events = getStatsEvents().filter(e => e.t === "comedy");
-  const venueCounts = countItems(events.map(e => extractVenueLocation(e.v).name));
-  const cityCounts = countItems(events.map(e => extractVenueLocation(e.v).location).filter(Boolean));
+
+  const venueCounts = countEventVenues(events);
+
+  const cityCounts = countItems(
+    events.map(e => getEventVenueStatsInfo(e).location)
+      .filter(Boolean)
+  );
+
   const performerCounts = {};
 
 events.forEach(event => {
@@ -1935,13 +1959,17 @@ events.forEach(event => {
   });
 });
 
-  const outOfProvinceCount = events.filter(e => {
-    const region = extractRegionFromLocation(extractVenueLocation(e.v).location).toUpperCase();
-    return region && region !== "MB";
+    const outOfProvinceCount = events.filter(e => {
+    const venue = getEventVenueStatsInfo(e);
+    const region = venue.region.toUpperCase();
+
+    return region && !["MB", "MANITOBA"].includes(region);
   }).length;
 
   const internationalCount = events.filter(e => {
-    return extractCountryFromLocation(extractVenueLocation(e.v).location) !== "Canada";
+    const country = getEventVenueStatsInfo(e).country;
+
+    return country && country !== "Canada";
   }).length;
 
   target.innerHTML = `
