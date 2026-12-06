@@ -901,8 +901,56 @@
       "city": "Winnipeg",
       "region": "Manitoba",
       "country": "Canada",
-      "latitude": 49.80939,
+            "latitude": 49.80939,
       "longitude": -97.13454
+    },
+    {
+      "venueId": "SLV-08681",
+      "masterName": "Rainbow Stage",
+      "aliases": [
+        "Rainbow Stage Theatre",
+        "Rainbow Stage Theater",
+        "Rainbow Stage at Kildonan Park"
+      ],
+      "address": "100 Rainbow Drive",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.9421,
+      "longitude": -97.10074
+    },
+    {
+      "venueId": "SLV-08682",
+      "masterName": "IG Wealth Management Athletic Centre",
+      "aliases": [
+        "Investors Group Athletic Centre",
+        "Investors Group Athletic Center",
+        "IG Athletic Centre",
+        "IGAC",
+        "IG Wealth Management Athletic Center"
+      ],
+      "address": "75 Sidney Smith Street",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.80908,
+      "longitude": -97.13971
+    },
+    {
+      "venueId": "SLV-08683",
+      "masterName": "University Stadium",
+      "aliases": [
+        "Pan Am Stadium",
+        "Pan American Stadium",
+        "Pan-Am Stadium",
+        "University of Manitoba Stadium"
+      ],
+      "address": "32 Service Street, 3 NW",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.806708,
+      "longitude": -97.146161
     }
   ]
 }
