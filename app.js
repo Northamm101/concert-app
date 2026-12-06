@@ -585,17 +585,15 @@ function getEventVenueStatsInfo(event) {
     };
   }
 
-  const venueParts = extractVenueLocation(event.v);
-  const region = extractRegionFromLocation(venueParts.location);
-  const country = extractCountryFromLocation(venueParts.location);
-
   return {
     key: null,
-    name: venueParts.name || "Unknown Venue",
-    city: venueParts.location.split(",")[0].trim(),
-    region: region,
-    country: country === "Unknown" ? "" : country,
-    location: venueParts.location
+    name: String(event.v || "")
+      .split("·")[0]
+      .trim() || "Unknown Venue",
+    city: "",
+    region: "",
+    country: "",
+    location: ""
   };
 }
 
