@@ -662,8 +662,53 @@
       "city": "Boston",
       "region": "Massachusetts",
       "country": "United States",
-      "latitude": 42.3467,
+            "latitude": 42.3467,
       "longitude": -71.0972
+    },
+    {
+      "venueId": "SLV-02293",
+      "masterName": "Benchmark International Arena",
+      "aliases": [
+        "Ice Palace",
+        "Tampa Bay Ice Palace",
+        "St. Pete Times Forum",
+        "St Pete Times Forum",
+        "Tampa Bay Times Forum",
+        "Amalie Arena"
+      ],
+      "nameHistory": [
+        {
+          "name": "Ice Palace",
+          "startDate": "1996-01-01",
+          "endDate": "2002-09-02"
+        },
+        {
+          "name": "St. Pete Times Forum",
+          "startDate": "2002-09-03",
+          "endDate": "2011-12-31"
+        },
+        {
+          "name": "Tampa Bay Times Forum",
+          "startDate": "2012-01-01",
+          "endDate": "2014-09-02"
+        },
+        {
+          "name": "Amalie Arena",
+          "startDate": "2014-09-03",
+          "endDate": "2025-08-12"
+        },
+        {
+          "name": "Benchmark International Arena",
+          "startDate": "2025-08-13",
+          "endDate": null
+        }
+      ],
+      "address": "401 Channelside Drive",
+      "city": "Tampa",
+      "region": "Florida",
+      "country": "United States",
+      "latitude": 27.9427,
+      "longitude": -82.4518
     }
   ]
 }
