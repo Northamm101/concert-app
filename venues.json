@@ -323,8 +323,32 @@
       "city": "Saint Paul",
       "region": "Minnesota",
       "country": "United States",
-      "latitude": 44.9448,
+            "latitude": 44.9448,
       "longitude": -93.1011
+    },
+    {
+      "venueId": "SLV-04352",
+      "masterName": "Target Center",
+      "aliases": [
+        "Target Centre"
+      ],
+      "address": "600 N 1st Ave",
+      "city": "Minneapolis",
+      "region": "Minnesota",
+      "country": "United States",
+      "latitude": 44.9795,
+      "longitude": -93.2760
+    },
+    {
+      "venueId": "SLV-04353",
+      "masterName": "Target Field",
+      "aliases": [],
+      "address": "1 Twins Way",
+      "city": "Minneapolis",
+      "region": "Minnesota",
+      "country": "United States",
+      "latitude": 44.9817,
+      "longitude": -93.2776
     }
   ]
 }
