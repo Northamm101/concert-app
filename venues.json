@@ -446,8 +446,51 @@
       "city": "Chicago",
       "region": "Illinois",
       "country": "United States",
-      "latitude": 41.8299,
+            "latitude": 41.8299,
       "longitude": -87.6338
+    },
+    {
+      "venueId": "SLV-08666",
+      "masterName": "Alerus Center",
+      "aliases": [
+        "Alerus Centre",
+        "Aurora Events Center",
+        "Aurora Center",
+        "The Aurora"
+      ],
+      "nameHistory": [
+        {
+          "name": "Alerus Center",
+          "startDate": "2001-02-10",
+          "endDate": null
+        }
+      ],
+      "address": "1200 S 42nd Street",
+      "city": "Grand Forks",
+      "region": "North Dakota",
+      "country": "United States",
+      "latitude": 47.9214,
+      "longitude": -97.0886
+    },
+    {
+      "venueId": "SLV-08667",
+      "masterName": "Fargodome",
+      "aliases": [
+        "Fargo Dome"
+      ],
+      "nameHistory": [
+        {
+          "name": "Fargodome",
+          "startDate": "1992-12-02",
+          "endDate": null
+        }
+      ],
+      "address": "1800 University Drive North",
+      "city": "Fargo",
+      "region": "North Dakota",
+      "country": "United States",
+      "latitude": 46.9007,
+      "longitude": -96.8003
     }
   ]
 }
