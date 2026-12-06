@@ -840,8 +840,38 @@
       "city": "Winnipeg",
       "region": "Manitoba",
       "country": "Canada",
-      "latitude": 49.89135,
+            "latitude": 49.89135,
       "longitude": -97.13679
+    },
+    {
+      "venueId": "SLV-08677",
+      "masterName": "Kenaston & Sterling Lyon Field",
+      "aliases": [
+        "Kenaston and Sterling Lyon Field",
+        "Big Top at Kenaston and Sterling Lyon",
+        "Cirque du Soleil Big Top Winnipeg"
+      ],
+      "address": "Kenaston Boulevard & Sterling Lyon Parkway",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.8444,
+      "longitude": -97.2131
+    },
+    {
+      "venueId": "SLV-08678",
+      "masterName": "Manitoba Museum",
+      "aliases": [
+        "The Manitoba Museum",
+        "Manitoba Museum of Man and Nature",
+        "Museum of Man and Nature"
+      ],
+      "address": "190 Rupert Avenue",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.90043,
+      "longitude": -97.13663
     }
   ]
 }
