@@ -617,8 +617,42 @@
       "city": "Las Vegas",
       "region": "Nevada",
       "country": "United States",
-      "latitude": 36.1025,
+            "latitude": 36.1025,
       "longitude": -115.1696
+    },
+    {
+      "venueId": "SLV-01013",
+      "masterName": "Coca-Cola Coliseum",
+      "aliases": [
+        "Coca Cola Coliseum",
+        "Ricoh Coliseum",
+        "CNE Coliseum",
+        "Coliseum Arena",
+        "Exhibition Coliseum"
+      ],
+      "nameHistory": [
+        {
+          "name": "CNE Coliseum",
+          "startDate": "1921-01-01",
+          "endDate": "2003-10-31"
+        },
+        {
+          "name": "Ricoh Coliseum",
+          "startDate": "2003-11-01",
+          "endDate": "2018-07-10"
+        },
+        {
+          "name": "Coca-Cola Coliseum",
+          "startDate": "2018-07-11",
+          "endDate": null
+        }
+      ],
+      "address": "45 Manitoba Drive",
+      "city": "Toronto",
+      "region": "Ontario",
+      "country": "Canada",
+      "latitude": 43.6332,
+      "longitude": -79.4186
     }
   ]
 }
