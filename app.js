@@ -160,13 +160,6 @@ function compareEventsByDate(a, b, ascending = false) {
 
   if (dateDifference !== 0) {
     return ascending ? dateDifference : -dateDifference;
-  
-function compareEventsByDate(a, b, ascending = false) {
-  const dateDifference =
-    eventSortableDate(a) - eventSortableDate(b);
-
-  if (dateDifference !== 0) {
-    return ascending ? dateDifference : -dateDifference;
   }
 
   const bothCurling =
