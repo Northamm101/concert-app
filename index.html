@@ -197,6 +197,7 @@
             <button class="stats-subtab" data-sport-tab="soccer" onclick="setSportStatsTab('soccer', this)">Soccer</button>
             <button class="stats-subtab" data-sport-tab="curling" onclick="setSportStatsTab('curling', this)">Curling</button>
             <button class="stats-subtab" data-sport-tab="volleyball" onclick="setSportStatsTab('volleyball', this)">Volleyball</button>
+            <button class="stats-subtab" data-sport-tab="ringette" onclick="setSportStatsTab('ringette', this)">Ringette</button>
           </div>
 
           <div id="statsSportsHockey" class="stats-sport-panel active">
@@ -225,6 +226,10 @@
 
           <div id="statsSportsVolleyball" class="stats-sport-panel">
   <div id="statsSportsVolleyballContent" class="stats-grid"></div>
+</div>
+
+<div id="statsSportsRingette" class="stats-sport-panel">
+  <div id="statsSportsRingetteContent" class="stats-grid"></div>
 </div>
         </div>
 
@@ -377,6 +382,7 @@
               <option value="hockey">Hockey</option>
               <option value="soccer">Soccer</option>
               <option value="volleyball">Volleyball</option>
+              <option value="ringette">Ringette</option>
             </select>
 
             <div id="sportTypeOtherWrap" style="display:none;">
