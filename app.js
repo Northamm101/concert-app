@@ -160,6 +160,13 @@ function compareEventsByDate(a, b, ascending = false) {
 
   if (dateDifference !== 0) {
     return ascending ? dateDifference : -dateDifference;
+  
+function compareEventsByDate(a, b, ascending = false) {
+  const dateDifference =
+    eventSortableDate(a) - eventSortableDate(b);
+
+  if (dateDifference !== 0) {
+    return ascending ? dateDifference : -dateDifference;
   }
 
   const bothCurling =
@@ -168,8 +175,26 @@ function compareEventsByDate(a, b, ascending = false) {
     (a.sportType || "").toLowerCase() === "curling" &&
     (b.sportType || "").toLowerCase() === "curling";
 
-  if (bothCurling && a.eventType === b.eventType &&
-      a.venueId === b.venueId) {
+  if (
+    bothCurling &&
+    a.eventType === b.eventType &&
+    a.venueId === b.venueId
+  ) {
+    const timeA = String(a.sessionTime || "");
+    const timeB = String(b.sessionTime || "");
+
+    const validTime = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+    if (validTime.test(timeA) && validTime.test(timeB)) {
+      const timeDifference = timeA.localeCompare(timeB);
+
+      if (timeDifference !== 0) {
+        return ascending
+          ? timeDifference
+          : -timeDifference;
+      }
+    }
+
     const drawA = parseInt(a.drawNumber, 10);
     const drawB = parseInt(b.drawNumber, 10);
 
@@ -180,6 +205,7 @@ function compareEventsByDate(a, b, ascending = false) {
 
   return 0;
 }
+
 
 function isFutureEvent(s) {
   if (s.t === "cancelled") return false;
