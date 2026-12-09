@@ -1,6 +1,58 @@
 const S = [
   
   {
+    "a": "U SPORTS: Alberta Golden Bears vs Manitoba Bisons",
+    "o": "",
+    "d": "NOV 14 · 2026",
+    "isoDate": "2026-11-14",
+    "v": "IG WEALTH MANAGEMENT ATHLETIC CENTRE · WINNIPEG, MB",
+    "venueId": "SLV-08682",
+    "t": "sport",
+    "e": "🏐",
+    "g": "#001a10,#1a0020",
+    "tags": [
+      ["tb", "Sport"],
+      ["ta", "Volleyball"],
+      ["ta", "U SPORTS"],
+      ["ta", "Men's"]
+    ],
+    "y": 2026,
+    "img": "",
+    "sportType": "volleyball",
+    "league": "U SPORTS",
+    "customLeague": "",
+    "awayTeam": "Alberta Golden Bears",
+    "homeTeam": "Manitoba Bisons",
+    "sportNote": "Canada West — Men's Volleyball"
+  },
+  {
+    "a": "U SPORTS: Alberta Pandas vs Manitoba Bisons",
+    "o": "",
+    "d": "NOV 14 · 2026",
+    "isoDate": "2026-11-14",
+    "v": "IG WEALTH MANAGEMENT ATHLETIC CENTRE · WINNIPEG, MB",
+    "venueId": "SLV-08682",
+    "t": "sport",
+    "e": "🏐",
+    "g": "#001a10,#1a0020",
+    "tags": [
+      ["tb", "Sport"],
+      ["ta", "Volleyball"],
+      ["ta", "U SPORTS"],
+      ["ta", "Women's"]
+    ],
+    "y": 2026,
+    "img": "",
+    "sportType": "volleyball",
+    "league": "U SPORTS",
+    "customLeague": "",
+    "awayTeam": "Alberta Pandas",
+    "homeTeam": "Manitoba Bisons",
+    "sportNote": "Canada West — Women's Volleyball"
+  },
+
+  
+  {
     "a": "The Price is Right: Live",
     "o": "Hosted by Jerry Springer",
     "d": "MAY 3 · 2012",
