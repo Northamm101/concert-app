@@ -1,6 +1,42 @@
 const S = [
   
   {
+    "a": "The Price is Right: Live",
+    "o": "Hosted by Jerry Springer",
+    "d": "MAY 3 · 2012",
+    "isoDate": "2012-05-03",
+    "v": "JUBILEE THEATER AT BALLY'S LAS VEGAS · LAS VEGAS, NV",
+    "venueId": "SLV-05094",
+    "t": "theatre",
+    "e": "💰",
+    "g": "#1a1000,#051a10",
+    "tags": [
+      ["to", "Live Show"],
+      ["ty", "Game Show"]
+    ],
+    "y": 2012,
+    "img": "The Price is Right"
+  },
+  {
+    "a": "X Burlesque",
+    "o": "",
+    "d": "MAY 1 · 2012",
+    "isoDate": "2012-05-01",
+    "v": "X SHOWROOM AT FLAMINGO LAS VEGAS · LAS VEGAS, NV",
+    "venueId": "SLV-05084",
+    "t": "theatre",
+    "e": "🎭",
+    "g": "#05051a,#1a051a",
+    "tags": [
+      ["to", "Theatre"],
+      ["ta", "Burlesque"]
+    ],
+    "y": 2012,
+    "img": ""
+  },
+
+  
+  {
     "a": "The Good, the Bad & the Munsch",
     "o": "",
     "d": "DEC 28 · 2017",
