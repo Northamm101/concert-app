@@ -978,8 +978,59 @@
       "city": "Lorette",
       "region": "Manitoba",
       "country": "Canada",
+      
       "latitude": 49.74380,
       "longitude": -96.88393
+    },
+    {
+      "venueId": "SLV-05094",
+      "masterName": "Jubilee Theater at Horseshoe Las Vegas",
+      "aliases": [
+        "Jubilee Theater",
+        "Jubilee Theatre",
+        "Horseshoe Las Vegas - Jubilee Theater",
+        "Jubilee Theater at Bally's Las Vegas",
+        "Bally's Las Vegas - Jubilee Theater"
+      ],
+      "address": "3645 South Las Vegas Boulevard",
+      "city": "Las Vegas",
+      "region": "Nevada",
+      "country": "United States",
+      "latitude": 36.1137,
+      "longitude": -115.1678,
+      "nameHistory": [
+        {
+          "name": "Jubilee Theater at Bally's Las Vegas",
+          "startDate": "1986-01-01",
+          "endDate": "2022-12-14"
+        },
+        {
+          "name": "Jubilee Theater at Horseshoe Las Vegas",
+          "startDate": "2022-12-15",
+          "endDate": null
+        }
+      ]
+    },
+    {
+      "venueId": "SLV-05084",
+      "masterName": "X Burlesque Theatre at Bugsy's Cabaret",
+      "aliases": [
+        "Flamingo Las Vegas - Bugsy's Cabaret",
+        "Bugsy's Cabaret",
+        "Bugsy's Showroom",
+        "X Showroom",
+        "X Showroom at Flamingo Las Vegas",
+        "X Burlesque Theatre",
+        "X Burlesque Theater",
+        "Piff the Magic Dragon Theater",
+        "Wayne Newton Theater"
+      ],
+      "address": "3555 South Las Vegas Boulevard",
+      "city": "Las Vegas",
+      "region": "Nevada",
+      "country": "United States",
+      "latitude": 36.1166,
+      "longitude": -115.1704
     }
   ]
 }
