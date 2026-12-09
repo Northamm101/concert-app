@@ -422,7 +422,9 @@ function startEditEvent(eventId) {
 }
 
 function buildDisplayNumberMap() {
-  const visibleEvents = getVisibleEvents().sort((a, b) => eventSortableDate(b) - eventSortableDate(a));
+  const visibleEvents = getVisibleEvents().sort(
+  (a, b) => compareEventsByDate(a, b)
+);
   const map = new Map();
 
   visibleEvents.forEach((event, index) => {
@@ -722,14 +724,16 @@ function renderUpcoming(events) {
     return;
   }
 
-  const visibleEvents = getVisibleEvents().sort((a, b) => eventSortableDate(b) - eventSortableDate(a));
+  const visibleEvents = getVisibleEvents().sort(
+  (a, b) => compareEventsByDate(a, b)
+);
   const numberMap = new Map();
   visibleEvents.forEach((event, index) => {
     numberMap.set(eventKey(event), visibleEvents.length - index);
   });
 
   events
-    .sort((a, b) => eventSortableDate(a) - eventSortableDate(b))
+    .sort((a, b) => compareEventsByDate(a, b, true))
     .forEach(s => {
       const entryNumber = numberMap.get(eventKey(s)) || "—";
       const card = document.createElement("div");
@@ -771,7 +775,7 @@ function render() {
   const upcomingEvents = vis.filter(isFutureEvent);
   const pastEvents = vis
     .filter(s => !isFutureEvent(s))
-    .sort((a, b) => eventSortableDate(b) - eventSortableDate(a));
+    .sort((a, b) => compareEventsByDate(a, b));
 
   renderUpcoming(upcomingEvents);
   renderHiddenEventsManager();
@@ -1452,7 +1456,9 @@ function renderVenueDetails(group) {
       return bLatest - aLatest;
     })
     .map(([venueName, events]) => {
-      const sortedEvents = [...events].sort((a, b) => eventSortableDate(b) - eventSortableDate(a));
+      const sortedEvents = [...events].sort(
+  (a, b) => compareEventsByDate(a, b)
+);
 
       return `
         <div class="venue-history-block">
