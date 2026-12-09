@@ -949,8 +949,37 @@
       "city": "Winnipeg",
       "region": "Manitoba",
       "country": "Canada",
+      
       "latitude": 49.806708,
       "longitude": -97.146161
+    },
+    {
+      "venueId": "SLV-08684",
+      "masterName": "Prairie Theatre Exchange",
+      "aliases": [
+        "PTE",
+        "Prairie Theater Exchange"
+      ],
+      "address": "Unit Y300 - 393 Portage Avenue",
+      "city": "Winnipeg",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.89250,
+      "longitude": -97.14806
+    },
+    {
+      "venueId": "SLV-08685",
+      "masterName": "Collège Lorette Collegiate",
+      "aliases": [
+        "College Lorette Collegiate",
+        "Lorette Collegiate"
+      ],
+      "address": "1082 Dawson Road",
+      "city": "Lorette",
+      "region": "Manitoba",
+      "country": "Canada",
+      "latitude": 49.74380,
+      "longitude": -96.88393
     }
   ]
 }
