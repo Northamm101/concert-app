@@ -152,6 +152,33 @@ function eventSortableDate(s) {
   return new Date(`${s.y || 1900}-01-01T12:00:00`);
 }
 
+function compareEventsByDate(a, b, ascending = false) {
+  const dateDifference =
+    eventSortableDate(a) - eventSortableDate(b);
+
+  if (dateDifference !== 0) {
+    return ascending ? dateDifference : -dateDifference;
+  }
+
+  const bothCurling =
+    a.t === "sport" &&
+    b.t === "sport" &&
+    (a.sportType || "").toLowerCase() === "curling" &&
+    (b.sportType || "").toLowerCase() === "curling";
+
+  if (bothCurling && a.eventType === b.eventType &&
+      a.venueId === b.venueId) {
+    const drawA = parseInt(a.drawNumber, 10);
+    const drawB = parseInt(b.drawNumber, 10);
+
+    if (Number.isFinite(drawA) && Number.isFinite(drawB)) {
+      return ascending ? drawA - drawB : drawB - drawA;
+    }
+  }
+
+  return 0;
+}
+
 function isFutureEvent(s) {
   if (s.t === "cancelled") return false;
   const today = new Date();
