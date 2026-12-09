@@ -38,7 +38,8 @@ const SPORT_LEAGUE_OPTIONS = {
   football: ["CFL", "NFL", "NCAA", "CIAU", "CIS", "U SPORTS", "Other"],
   hockey: ["NHL", "AHL", "QMJHL", "OHL", "WHL", "IIHF", "Other"],
   soccer: ["CPL", "MLS", "Other"],
-  volleyball: ["CIAU", "CIS", "U SPORTS", "NCAA", "Other"]
+  volleyball: ["CIAU", "CIS", "U SPORTS", "NCAA", "Other"],
+  ringette: ["Canadian Ringette Championships", "NRL", "Other"]
 };
 
 const CURLING_EVENT_OPTIONS = [
@@ -496,6 +497,7 @@ function getSceneLynxImageForEvent(s) {
     if (sportType === "soccer") return "Lynx-Soccer.jpg";
     if (sportType === "curling") return "Lynx-Curling.jpg";
     if (sportType === "volleyball") return "Lynx-Volleyball.jpg";
+    if (sportType === "ringette") return "Lynx-Ringette.jpg";
     return "Lynx-Other.jpg";
   }
 
@@ -1640,7 +1642,8 @@ function getOtherSportEvents() {
       "basketball",
       "soccer",
       "curling",
-      "volleyball"
+      "volleyball",
+      "ringette"
     ].includes(details.sportType);
   });
 }
@@ -1723,7 +1726,8 @@ function setSportStatsTab(tab, el) {
     basketball: "statsSportsBasketball",
     soccer: "statsSportsSoccer",
     curling: "statsSportsCurling",
-    volleyball: "statsSportsVolleyball"
+    volleyball: "statsSportsVolleyball",
+    ringette: "statsSportsRingette"
   };
 
   const panelId = map[tab];
@@ -2288,6 +2292,7 @@ function renderStats() {
   renderSportTypeStats("soccer", "statsSportsSoccerContent");
   renderSportTypeStats("curling", "statsSportsCurlingContent");
   renderSportTypeStats("volleyball", "statsSportsVolleyballContent");
+  renderSportTypeStats("ringette", "statsSportsRingetteContent");
   renderWrestlingStats();
 
   setStatsTab(activeStatsTab);
