@@ -1,6 +1,75 @@
 const S = [
   
   {
+    "a": "The Good, the Bad & the Munsch",
+    "o": "",
+    "d": "DEC 28 · 2017",
+    "isoDate": "2017-12-28",
+    "v": "PRAIRIE THEATRE EXCHANGE · WINNIPEG, MB",
+    "venueId": "SLV-08684",
+    "t": "kids",
+    "e": "🎭",
+    "g": "#1a0520,#051a15",
+    "tags": [
+      ["tk", "Kids Show"],
+      ["ta", "Theatre"]
+    ],
+    "y": 2017,
+    "img": ""
+  },
+  {
+    "a": "Munschbusters!",
+    "o": "",
+    "d": "DEC 30 · 2016",
+    "isoDate": "2016-12-30",
+    "v": "PRAIRIE THEATRE EXCHANGE · WINNIPEG, MB",
+    "venueId": "SLV-08684",
+    "t": "kids",
+    "e": "🎭",
+    "g": "#1a0520,#051a15",
+    "tags": [
+      ["tk", "Kids Show"],
+      ["ta", "Theatre"]
+    ],
+    "y": 2016,
+    "img": ""
+  },
+  {
+    "a": "Mission: Munschpossible",
+    "o": "",
+    "d": "DEC 19 · 2015",
+    "isoDate": "2015-12-19",
+    "v": "PRAIRIE THEATRE EXCHANGE · WINNIPEG, MB",
+    "venueId": "SLV-08684",
+    "t": "kids",
+    "e": "🎭",
+    "g": "#1a0520,#051a15",
+    "tags": [
+      ["tk", "Kids Show"],
+      ["ta", "Theatre"]
+    ],
+    "y": 2015,
+    "img": ""
+  },
+  {
+    "a": "Fred Penner Live",
+    "o": "",
+    "d": "DEC 15 · 2013",
+    "isoDate": "2013-12-15",
+    "v": "COLLÈGE LORETTE COLLEGIATE · LORETTE, MB",
+    "venueId": "SLV-08685",
+    "t": "kids",
+    "e": "🎤",
+    "g": "#1a0520,#051a15",
+    "tags": [
+      ["tk", "Kids Show"]
+    ],
+    "y": 2013,
+    "img": ""
+  },
+
+  
+  {
     "a": "American Association: Sioux Falls Canaries vs Winnipeg Goldeyes",
     "o": "",
     "d": "SEP 2 · 2019",
