@@ -35,9 +35,10 @@ const CUSTOM_VENUE_COORDS_KEY = "gigbook_custom_venue_coords_v1";
 const SPORT_LEAGUE_OPTIONS = {
   baseball: ["MLB", "American Association", "Northern League", "Other"],
   basketball: ["CEBL", "NBA", "NCAA", "Other"],
-  football: ["CFL", "NFL", "NCAA", "Other"],
+  football: ["CFL", "NFL", "NCAA", "CIAU", "CIS", "U SPORTS", "Other"],
   hockey: ["NHL", "AHL", "QMJHL", "OHL", "WHL", "IIHF", "Other"],
-  soccer: ["CPL", "MLS", "Other"]
+  soccer: ["CPL", "MLS", "Other"],
+  volleyball: ["CIAU", "CIS", "U SPORTS", "NCAA", "Other"]
 };
 
 const CURLING_EVENT_OPTIONS = [
@@ -494,6 +495,7 @@ function getSceneLynxImageForEvent(s) {
     if (sportType === "basketball") return "Lynx-Basketball.jpg";
     if (sportType === "soccer") return "Lynx-Soccer.jpg";
     if (sportType === "curling") return "Lynx-Curling.jpg";
+    if (sportType === "volleyball") return "Lynx-Volleyball.jpg";
     return "Lynx-Other.jpg";
   }
 
@@ -1631,7 +1633,15 @@ function getOtherSportEvents() {
     if (e.t !== "sport") return false;
     const details = getResolvedSportDetails(e);
     if (!details) return true;
-    return !["hockey", "football", "baseball", "basketball", "soccer", "curling"].includes(details.sportType);
+    return ![
+      "hockey",
+      "football",
+      "baseball",
+      "basketball",
+      "soccer",
+      "curling",
+      "volleyball"
+    ].includes(details.sportType);
   });
 }
 
@@ -1706,14 +1716,14 @@ function setSportStatsTab(tab, el) {
 
   document.querySelectorAll(".stats-sport-panel").forEach(panel => panel.classList.remove("active"));
 
-  const map = {
+    const map = {
     hockey: "statsSportsHockey",
     football: "statsSportsFootball",
     baseball: "statsSportsBaseball",
     basketball: "statsSportsBasketball",
-    other: "statsSportsOther",
     soccer: "statsSportsSoccer",
-    curling: "statsSportsCurling"
+    curling: "statsSportsCurling",
+    volleyball: "statsSportsVolleyball"
   };
 
   const panelId = map[tab];
@@ -2277,7 +2287,7 @@ function renderStats() {
   renderSportTypeStats("basketball", "statsSportsBasketballContent");
   renderSportTypeStats("soccer", "statsSportsSoccerContent");
   renderSportTypeStats("curling", "statsSportsCurlingContent");
-  renderSportTypeStats("other", "statsSportsOtherContent");
+  renderSportTypeStats("volleyball", "statsSportsVolleyballContent");
   renderWrestlingStats();
 
   setStatsTab(activeStatsTab);
