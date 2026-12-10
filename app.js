@@ -614,7 +614,8 @@ function getStatsEvents() {
   return S
     .map(s => ensureEventHasId(s))
     .map(s => applyOverridesToEvent(s))
-    .filter(s => !isEventHidden(s));
+    .filter(s => !isEventHidden(s))
+    .filter(s => !isFutureEvent(s));
 }
 
 function getEventVenueStatsInfo(event) {
