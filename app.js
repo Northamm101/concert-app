@@ -1045,21 +1045,77 @@ function setShowSportTab(el, sport) {
 
 function toggleSearch() {
   const b = document.getElementById("sb");
-  b.classList.toggle("vis");
+  const input = document.getElementById("si");
 
   if (b.classList.contains("vis")) {
-    document.getElementById("si").focus();
-  } else {
-    document.getElementById("si").value = "";
-    cQ = "";
-    render();
+    closeSearch();
+    return;
+  }
+
+  if (activeScreen !== "shows") {
+    switchScreen("shows");
+  }
+
+  b.classList.add("vis");
+  updateSearchControls();
+  input.focus();
+}
+
+function updateSearchControls() {
+  const input = document.getElementById("si");
+  const clearButton = document.getElementById("searchClearBtn");
+
+  if (input && clearButton) {
+    clearButton.hidden = input.value.length === 0;
   }
 }
 
 function doSearch(v) {
   cQ = v.toLowerCase();
+  updateSearchControls();
   render();
 }
+
+function clearSearch() {
+  const input = document.getElementById("si");
+
+  input.value = "";
+  cQ = "";
+
+  updateSearchControls();
+  render();
+
+  input.focus();
+}
+
+function closeSearch() {
+  const b = document.getElementById("sb");
+  const input = document.getElementById("si");
+
+  input.blur();
+  input.value = "";
+  cQ = "";
+
+  b.classList.remove("vis");
+
+  updateSearchControls();
+  render();
+}
+
+document.addEventListener("keydown", function(e) {
+  const searchBar = document.getElementById("sb");
+
+  if (
+    e.key === "Escape" &&
+    activeScreen === "shows" &&
+    searchBar &&
+    searchBar.classList.contains("vis") &&
+    !document.querySelector(".modal-overlay.open")
+  ) {
+    e.preventDefault();
+    closeSearch();
+  }
+});
 
 function switchScreen(screen, el) {
   activeScreen = screen;
