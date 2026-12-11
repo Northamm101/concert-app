@@ -116,15 +116,19 @@ body::before{
   display:block;
 }
 
+.shows-navigation{
+  position:sticky;
+  top:calc(env(safe-area-inset-top, 0px) + 80px);
+  z-index:1500;
+  background:#f7f1e8;
+}
+
 .ribbon{
   display:flex;
   gap:6px;
   padding:8px 20px 14px;
   overflow-x:auto;
   scrollbar-width:none;
-  position:sticky;
-  top:calc(env(safe-area-inset-top, 0px) + 80px);
-  z-index:1500;
   background:#f7f1e8;
   border-bottom:1px solid rgba(185,120,24,.10);
 }
@@ -1802,4 +1806,54 @@ body::after{
     font-size:8px;
     letter-spacing:.2px;
   }
+}
+
+/* =========================
+   Phase 2D - Sports Submenu
+========================= */
+
+.sport-ribbon{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 20px 12px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  background:#f7f1e8;
+  border-bottom:1px solid rgba(185,120,24,.10);
+}
+
+.sport-ribbon[hidden]{
+  display:none;
+}
+
+.sport-ribbon::-webkit-scrollbar{
+  display:none;
+}
+
+.sport-ribbon-tab{
+  flex-shrink:0;
+  padding:6px 12px;
+  border-radius:20px;
+  border:1px solid rgba(185,120,24,.18);
+  background:rgba(255,255,255,.78);
+  color:#6f5a4c;
+  font-family:"DM Sans",sans-serif;
+  font-size:11px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .2s;
+  white-space:nowrap;
+}
+
+.sport-ribbon-tab.active{
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+  color:var(--black);
+  border-color:var(--gold-bright);
+  font-weight:700;
+}
+
+.sport-ribbon-tab:hover:not(.active){
+  border-color:rgba(231,162,45,.45);
+  color:var(--cream);
 }
