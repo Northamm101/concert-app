@@ -618,7 +618,7 @@ body::before{
   position:fixed;
   inset:0;
   background:rgba(0,0,0,.88);
-  z-index:200;
+  z-index:3000;
   display:flex;
   align-items:flex-end;
   opacity:0;
@@ -716,20 +716,21 @@ body::before{
 
 .modal-close{
   position:absolute;
-  top:56px;
+  top:24px;
   right:14px;
-  width:32px;
-  height:32px;
+  width:44px;
+  height:44px;
   border-radius:50%;
-  background:rgba(20,12,9,.75);
-  border:1px solid rgba(245,193,74,.18);
-  color:var(--cream);
-  font-size:16px;
+  background:rgba(20,12,9,.90);
+  border:1px solid rgba(245,193,74,.35);
+  color:#fff8f0;
+  font-size:20px;
   display:flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
   z-index:10;
+  touch-action:manipulation;
 }
 
 .mcontent{
