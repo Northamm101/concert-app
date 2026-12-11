@@ -60,17 +60,33 @@
   </div>
 
   <main id="screen-shows" class="screen active">
-      <div class="ribbon">
-        <button class="ribbon-tab active" onclick="setTab(this,'all')">All</button>
-        <button class="ribbon-tab" onclick="setTab(this,'concert')">Concerts</button>
-        <button class="ribbon-tab" onclick="setTab(this,'sport')">Sports</button>
-        <button class="ribbon-tab" onclick="setTab(this,'wrestling')">Wrestling</button>
-        <button class="ribbon-tab" onclick="setTab(this,'festival')">Festival</button>
-        <button class="ribbon-tab" onclick="setTab(this,'comedy')">Comedy</button>
-        <button class="ribbon-tab" onclick="setTab(this,'theatre')">Theatre</button>
-        <button class="ribbon-tab" onclick="setTab(this,'kids')">Kids</button>
-        <button class="ribbon-tab" onclick="setTab(this,'cancelled')">Cancelled</button>
-      </div>
+      <div class="shows-navigation">
+
+  <div class="ribbon">
+    <button class="ribbon-tab active" onclick="setTab(this,'all')">All</button>
+    <button class="ribbon-tab" onclick="setTab(this,'concert')">Concerts</button>
+    <button class="ribbon-tab" onclick="setTab(this,'sport')">Sports</button>
+    <button class="ribbon-tab" onclick="setTab(this,'wrestling')">Wrestling</button>
+    <button class="ribbon-tab" onclick="setTab(this,'festival')">Festival</button>
+    <button class="ribbon-tab" onclick="setTab(this,'comedy')">Comedy</button>
+    <button class="ribbon-tab" onclick="setTab(this,'theatre')">Theatre</button>
+    <button class="ribbon-tab" onclick="setTab(this,'kids')">Kids</button>
+    <button class="ribbon-tab" onclick="setTab(this,'cancelled')">Cancelled</button>
+  </div>
+
+  <div class="sport-ribbon" id="sportRibbon" hidden>
+    <button class="sport-ribbon-tab active" data-sport="all" onclick="setShowSportTab(this,'all')">All Sports</button>
+    <button class="sport-ribbon-tab" data-sport="hockey" onclick="setShowSportTab(this,'hockey')">Hockey</button>
+    <button class="sport-ribbon-tab" data-sport="football" onclick="setShowSportTab(this,'football')">Football</button>
+    <button class="sport-ribbon-tab" data-sport="baseball" onclick="setShowSportTab(this,'baseball')">Baseball</button>
+    <button class="sport-ribbon-tab" data-sport="basketball" onclick="setShowSportTab(this,'basketball')">Basketball</button>
+    <button class="sport-ribbon-tab" data-sport="soccer" onclick="setShowSportTab(this,'soccer')">Soccer</button>
+    <button class="sport-ribbon-tab" data-sport="curling" onclick="setShowSportTab(this,'curling')">Curling</button>
+    <button class="sport-ribbon-tab" data-sport="volleyball" onclick="setShowSportTab(this,'volleyball')">Volleyball</button>
+    <button class="sport-ribbon-tab" data-sport="ringette" onclick="setShowSportTab(this,'ringette')">Ringette</button>
+  </div>
+
+</div>
 
       <div class="search-bar" id="sb">
         <span class="search-icon">
