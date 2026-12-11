@@ -89,14 +89,49 @@
 </div>
 
       <div class="search-bar" id="sb">
-        <span class="search-icon">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"/>
-            <path d="m21 21-4.35-4.35"/>
-          </svg>
-        </span>
-        <input class="search-input" id="si" type="text" placeholder="Search events, venues, artists…" oninput="doSearch(this.value)">
-      </div>
+
+  <div class="search-field">
+
+    <span class="search-icon">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.35-4.35"/>
+      </svg>
+    </span>
+
+    <input
+      class="search-input"
+      id="si"
+      type="text"
+      placeholder="Search events, venues, artists…"
+      aria-label="Search events, venues, artists"
+      autocomplete="off"
+      oninput="doSearch(this.value)"
+    >
+
+    <button
+      class="search-clear"
+      id="searchClearBtn"
+      type="button"
+      aria-label="Clear search"
+      onclick="clearSearch()"
+      hidden
+    >
+      ✕
+    </button>
+
+  </div>
+
+  <button
+    class="search-cancel"
+    id="searchCancelBtn"
+    type="button"
+    onclick="closeSearch()"
+  >
+    Cancel
+  </button>
+
+</div>
 
       <div class="sec-label" style="margin-top:4px">Upcoming</div>
       <div class="up-scroll" id="upcomingList"></div>
