@@ -3,6 +3,7 @@ let venueDatabase = [];
 
 let cF = "all";
 let cQ = "";
+let activeShowSport = "all";
 let activeScreen = "shows";
 let activeStatsTab = "overall";
 let activeEntertainmentStatsTab = "concerts";
@@ -598,6 +599,15 @@ function getVisibleEvents() {
       const tabMatch = cF === "all" || s.t === cF;
 
       if (!tabMatch) return false;
+
+      if (cF === "sport" && activeShowSport !== "all") {
+        const details = getResolvedSportDetails(s);
+
+        if (!details || details.sportType !== activeShowSport) {
+          return false;
+        }
+      }
+
       if (!q) return true;
 
       const searchMatch =
@@ -988,9 +998,48 @@ document.getElementById("mo").addEventListener("click", e => {
 });
 
 function setTab(el, t) {
-  document.querySelectorAll(".ribbon-tab").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll(".ribbon-tab").forEach(x => {
+    x.classList.remove("active");
+  });
+
   el.classList.add("active");
   cF = t;
+
+  activeShowSport = "all";
+
+  updateShowSportRibbon();
+
+  const sportRibbon = document.getElementById("sportRibbon");
+
+  if (sportRibbon) {
+    sportRibbon.scrollLeft = 0;
+  }
+
+  render();
+}
+
+function updateShowSportRibbon() {
+  const sportRibbon = document.getElementById("sportRibbon");
+
+  if (!sportRibbon) return;
+
+  sportRibbon.hidden = cF !== "sport";
+
+  sportRibbon.querySelectorAll(".sport-ribbon-tab").forEach(btn => {
+    btn.classList.toggle(
+      "active",
+      btn.dataset.sport === activeShowSport
+    );
+  });
+}
+
+function setShowSportTab(el, sport) {
+  if (cF !== "sport") return;
+
+  activeShowSport = sport;
+
+  updateShowSportRibbon();
+
   render();
 }
 
