@@ -586,7 +586,9 @@ body::before{
 }
 
 .search-bar.vis{
-  display:block;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
 .search-input{
@@ -594,7 +596,7 @@ body::before{
   background:rgba(36,19,12,.95);
   border:1px solid rgba(231,162,45,.25);
   border-radius:12px;
-  padding:11px 14px 11px 40px;
+  padding:11px 44px 11px 40px;
   color:var(--cream);
   font-family:"DM Sans",sans-serif;
   font-size:16px;
@@ -1856,4 +1858,65 @@ body::after{
 .sport-ribbon-tab:hover:not(.active){
   border-color:rgba(231,162,45,.45);
   color:var(--cream);
+}
+
+/* =========================
+   Phase 2F - Search Controls
+========================= */
+
+.search-field{
+  position:relative;
+  flex:1;
+  min-width:0;
+}
+
+.search-clear{
+  position:absolute;
+  top:50%;
+  right:4px;
+  transform:translateY(-50%);
+  width:36px;
+  height:36px;
+  border:none;
+  background:transparent;
+  color:#dcc2ad;
+  font-size:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.search-clear[hidden]{
+  display:none;
+}
+
+.search-clear:hover{
+  color:var(--gold-bright);
+}
+
+.search-cancel{
+  flex-shrink:0;
+  min-height:44px;
+  padding:8px 2px;
+  background:none;
+  border:none;
+  color:var(--gold-deep);
+  font-family:"DM Sans",sans-serif;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.search-cancel:hover{
+  color:var(--black);
+}
+
+.search-clear:focus-visible,
+.search-cancel:focus-visible{
+  outline:2px solid var(--gold-deep);
+  outline-offset:2px;
+  border-radius:6px;
 }
