@@ -30,6 +30,25 @@
       <img id="headerLogoImg" src="SceneLynx-LogoSmall.jpg" alt="SceneLynx">
     </div>
 
+    <div class="header-stats">
+      <div class="header-stat">
+        <span class="header-stat-num" id="sT">—</span>
+        <span class="header-stat-label">Events</span>
+      </div>
+
+      <div class="header-stat">
+        <span class="header-stat-num" id="sV">—</span>
+        <span class="header-stat-label">Venues</span>
+      </div>
+
+      <div class="header-stat">
+        <span class="header-stat-num" id="sY">—</span>
+        <span class="header-stat-label">Years</span>
+      </div>
+    </div>
+
+    <span id="sC" hidden>—</span>
+
     <div class="topbar-right">
       <button class="icon-btn" onclick="toggleSearch()">
         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -51,13 +70,6 @@
         <button class="ribbon-tab" onclick="setTab(this,'theatre')">Theatre</button>
         <button class="ribbon-tab" onclick="setTab(this,'kids')">Kids</button>
         <button class="ribbon-tab" onclick="setTab(this,'cancelled')">Cancelled</button>
-      </div>
-
-      <div class="stat-strip fi">
-        <div class="stat"><span class="stat-num" id="sT">—</span><span class="stat-label">Events</span></div>
-        <div class="stat"><span class="stat-num am" id="sC">—</span><span class="stat-label">Cancelled</span></div>
-        <div class="stat"><span class="stat-num" id="sV">—</span><span class="stat-label">Venues</span></div>
-        <div class="stat"><span class="stat-num" id="sY">—</span><span class="stat-label">Years</span></div>
       </div>
 
       <div class="search-bar" id="sb">
