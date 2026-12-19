@@ -968,7 +968,7 @@ ${s.attendanceStatus ? `<div class="irow"><span class="ikey">Attendance</span><s
         ${s.eventNotes ? `
     <div class="msec">
       <div class="msec-title">Event Notes</div>
-      <div style="font-size:14px;line-height:1.6;overflow-wrap:anywhere;">
+      <div style="color:var(--cream);font-size:14px;line-height:1.6;overflow-wrap:anywhere;">
         ${s.eventNotes}
       </div>
     </div>
