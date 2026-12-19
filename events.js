@@ -1,4 +1,79 @@
 const S = [
+  {
+    "a": "IHL: Chicago Wolves vs Manitoba Moose",
+    "o": "",
+    "d": "OCT 12 · 1996",
+    "isoDate": "1996-10-12",
+    "v": "WINNIPEG ARENA · WINNIPEG, MB",
+    "venueId": "SLV-00743",
+    "t": "sport",
+    "e": "🏒",
+    "g": "#001a10,#1a0020",
+    "tags": [
+      ["tb", "Sport"],
+      ["ta", "Hockey"],
+      ["ta", "IHL"]
+    ],
+    "y": 1996,
+    "img": "",
+    "sportType": "hockey",
+    "league": "IHL",
+    "customLeague": "",
+    "awayTeam": "Chicago Wolves",
+    "homeTeam": "Manitoba Moose",
+    "sportNote": "1996–97 Regular Season — Manitoba won 3–1. Second-ever home game in Winnipeg and first home victory.",
+    "id": "ev_ihl_chicago_wolves_vs_manitoba_moose_oct_12_1996_winnipeg_arena_winnipeg_mb_sport_1996_10_12_1996"
+  },
+  {
+    "a": "AHL: Toronto Marlies vs Manitoba Moose",
+    "o": "",
+    "d": "FEB 6 · 2016",
+    "isoDate": "2016-02-06",
+    "v": "MTS CENTRE · WINNIPEG, MB",
+    "venueId": "SLV-00742",
+    "t": "sport",
+    "e": "🏒",
+    "g": "#001a10,#1a0020",
+    "tags": [
+      ["tb", "Sport"],
+      ["ta", "Hockey"],
+      ["ta", "AHL"]
+    ],
+    "y": 2016,
+    "img": "",
+    "sportType": "hockey",
+    "league": "AHL",
+    "customLeague": "",
+    "awayTeam": "Toronto Marlies",
+    "homeTeam": "Manitoba Moose",
+    "sportNote": "2015–16 Regular Season — Manitoba won 6–5 in overtime. Nic Petan scored the overtime winner. JC Lipon recorded five points and Eric Comrie made 38 saves. William Nylander scored Toronto's late tying goal.",
+    "id": "ev_ahl_toronto_marlies_vs_manitoba_moose_feb_6_2016_mts_centre_winnipeg_mb_sport_2016_02_06_2016"
+  },
+  {
+    "a": "AHL: San Antonio Rampage vs Manitoba Moose",
+    "o": "",
+    "d": "DEC 22 · 2019",
+    "isoDate": "2019-12-22",
+    "v": "BELL MTS PLACE · WINNIPEG, MB",
+    "venueId": "SLV-00742",
+    "t": "sport",
+    "e": "🏒",
+    "g": "#001a10,#1a0020",
+    "tags": [
+      ["tb", "Sport"],
+      ["ta", "Hockey"],
+      ["ta", "AHL"]
+    ],
+    "y": 2019,
+    "img": "",
+    "sportType": "hockey",
+    "league": "AHL",
+    "customLeague": "",
+    "awayTeam": "San Antonio Rampage",
+    "homeTeam": "Manitoba Moose",
+    "sportNote": "2019–20 Regular Season — San Antonio won 4–2. Seth Griffith scored both Manitoba goals in the Sunday afternoon game.",
+    "id": "ev_ahl_san_antonio_rampage_vs_manitoba_moose_dec_22_2019_bell_mts_place_winnipeg_mb_sport_2019_12_22_2019"
+  },
   
   {
     "a": "Canadian Ringette Championships: Calgary Surge vs Manitoba Angels",
