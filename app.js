@@ -945,9 +945,17 @@ function openModal(s, num) {
     <div class="msec">
       <div class="msec-title">Event Details</div>
       <div class="irow"><span class="ikey">Date</span><span class="ival">${s.d}</span></div>
+      ${s.originalDate ? `<div class="irow"><span class="ikey">Originally Scheduled</span><span class="ival">${new Date(s.originalDate + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase()}</span></div>` : ""}
             <div class="irow"><span class="ikey">Venue</span><span class="ival">${eventVenue.name}${eventVenue.location ? " · " + eventVenue.location : ""}</span></div>
-      ${s.o ? `<div class="irow"><span class="ikey">Support</span><span class="ival">${s.o}</span></div>` : ""}
-      <div class="irow"><span class="ikey">Category</span><span class="ival">${tl[s.t] || s.t}</span></div>
+      ${(s.supportAct || s.o) ? `<div class="irow"><span class="ikey">Support</span><span class="ival">${s.supportAct || s.o}</span></div>` : ""}
+
+${s.tour ? `<div class="irow"><span class="ikey">Tour</span><span class="ival">${s.tour}</span></div>` : ""}
+
+<div class="irow"><span class="ikey">Category</span><span class="ival">${s.eventCategory || tl[s.t] || s.t}</span></div>
+
+${s.eventStatus ? `<div class="irow"><span class="ikey">Status</span><span class="ival">${titleCase(s.eventStatus.replace(/_/g, " "))}</span></div>` : ""}
+
+${s.attendanceStatus ? `<div class="irow"><span class="ikey">Attendance</span><span class="ival">${titleCase(s.attendanceStatus.replace(/_/g, " "))}</span></div>` : ""}
       ${sportTypeRow}
       ${sportLeagueRow}
       ${sportTeamsRow}
@@ -956,6 +964,15 @@ function openModal(s, num) {
       ${wrestlingPromotionRow}
       <div class="irow"><span class="ikey">Entry</span><span class="ival" style="color:var(--cyan)">#${num} in SceneLynx</span></div>
     </div>
+
+        ${s.eventNotes ? `
+    <div class="msec">
+      <div class="msec-title">Event Notes</div>
+      <div style="font-size:14px;line-height:1.6;overflow-wrap:anywhere;">
+        ${s.eventNotes}
+      </div>
+    </div>
+    ` : ""}
 
     <div class="msec">
       <div class="msec-title">Actions</div>
