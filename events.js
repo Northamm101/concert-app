@@ -2390,21 +2390,29 @@ const S = [
     ],
     "y": 2018
   },
-  {
+    {
     "a": "Queens of the Stone Age",
-    "o": "Rescheduled — Couldn't Attend New Date",
-    "d": "MAY 20 · 2018",
-    "v": "RESCHEDULED",
+    "o": "With Royal Blood — Villains World Tour. Originally scheduled for May 20, 2018. Rescheduled to May 19 to accommodate Game 5 of the NHL Western Conference Final between Winnipeg and Vegas. Couldn't attend the new date.",
+    "d": "MAY 19 · 2018",
+    "isoDate": "2018-05-19",
+    "originalDate": "2018-05-20",
+    "rescheduledDate": "2018-05-19",
+    "rescheduledAnnouncementDate": "2018-05-14",
+    "v": "BELL MTS PLACE · WINNIPEG, MB",
+    "venueId": "SLV-00742",
     "t": "cancelled",
     "e": "🔥",
     "g": "#200505,#0d0520",
     "tags": [
-      [
-        "tr",
-        "COULDN'T ATTEND"
-      ]
+      ["tc", "Concert"],
+      ["ta", "Rock"],
+      ["ta", "Rescheduled"],
+      ["tr", "COULDN'T ATTEND"]
     ],
-    "y": 2018
+    "y": 2018,
+    "attendanceStatus": "not_attended",
+    "eventStatus": "rescheduled",
+    "id": "ev_queens_of_the_stone_age_may_20_2018_rescheduled_cancelled_rescheduled_couldn_t_attend_new_date_2018"
   },
   {
     "a": "NHL: Nashville Predators vs Winnipeg Jets — Game 6",
