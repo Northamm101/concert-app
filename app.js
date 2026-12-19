@@ -37,7 +37,7 @@ const SPORT_LEAGUE_OPTIONS = {
   baseball: ["MLB", "American Association", "Northern League", "Other"],
   basketball: ["CEBL", "NBA", "NCAA", "Other"],
   football: ["CFL", "NFL", "NCAA", "CIAU", "CIS", "U SPORTS", "Other"],
-  hockey: ["NHL", "AHL", "QMJHL", "OHL", "WHL", "IIHF", "Other"],
+  hockey: ["NHL", "AHL", "IHL", "QMJHL", "OHL", "WHL", "IIHF", "Other"],
   soccer: ["CPL", "MLS", "Other"],
   volleyball: ["CIAU", "CIS", "U SPORTS", "NCAA", "Other"],
   ringette: ["Canadian Ringette Championships", "NRL", "Other"]
@@ -1706,7 +1706,7 @@ function getLegacySportDetails(event) {
 
   let sportType = "other";
 
-  if (["NHL", "AHL", "CHL", "IIHF", "WJC", "QMJHL", "OHL", "WHL"].includes(league.toUpperCase())) sportType = "hockey";
+  if (["NHL", "AHL", "IHL", "CHL", "IIHF", "WJC", "QMJHL", "OHL", "WHL"].includes(league.toUpperCase())) sportType = "hockey";
   else if (["NFL", "CFL", "NCAA"].includes(league.toUpperCase())) sportType = "football";
   else if (["MLB", "AMERICAN ASSOCIATION", "NORTHERN LEAGUE"].includes(league.toUpperCase())) sportType = "baseball";
   else if (["NBA", "CEBL"].includes(league.toUpperCase())) sportType = "basketball";
