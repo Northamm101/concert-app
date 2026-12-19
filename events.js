@@ -2390,9 +2390,9 @@ const S = [
     ],
     "y": 2018
   },
-    {
+      {
     "a": "Queens of the Stone Age",
-    "o": "With Royal Blood — Villains World Tour. Originally scheduled for May 20, 2018. Rescheduled to May 19 to accommodate Game 5 of the NHL Western Conference Final between Winnipeg and Vegas. Couldn't attend the new date.",
+    "o": "With Royal Blood — Villains World Tour",
     "d": "MAY 19 · 2018",
     "isoDate": "2018-05-19",
     "originalDate": "2018-05-20",
@@ -2410,8 +2410,12 @@ const S = [
       ["tr", "COULDN'T ATTEND"]
     ],
     "y": 2018,
+    "eventCategory": "Concert",
+    "supportAct": "Royal Blood",
+    "tour": "Villains World Tour",
     "attendanceStatus": "not_attended",
     "eventStatus": "rescheduled",
+    "eventNotes": "The concert was moved one day earlier to accommodate Game 5 of the NHL Western Conference Final between the Winnipeg Jets and Vegas Golden Knights. Unable to attend the rescheduled performance.",
     "id": "ev_queens_of_the_stone_age_may_20_2018_rescheduled_cancelled_rescheduled_couldn_t_attend_new_date_2018"
   },
   {
