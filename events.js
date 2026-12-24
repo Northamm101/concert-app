@@ -1,4 +1,29 @@
 const S = [
+    {
+    "a": "WHL: Spokane Chiefs vs Regina Pats",
+    "o": "",
+    "d": "JAN 8 · 2027",
+    "isoDate": "2027-01-08",
+    "v": "BRANDT CENTRE · REGINA, SK",
+    "venueId": "SLV-08686",
+    "t": "sport",
+    "e": "🏒",
+    "g": "#001a10,#1a0020",
+    "tags": [
+      ["tb", "Sport"],
+      ["ta", "Hockey"],
+      ["ta", "WHL"]
+    ],
+    "y": 2027,
+    "img": "",
+    "sportType": "hockey",
+    "league": "WHL",
+    "customLeague": "",
+    "awayTeam": "Spokane Chiefs",
+    "homeTeam": "Regina Pats",
+    "sportNote": "",
+    "id": "ev_whl_spokane_chiefs_vs_regina_pats_jan_8_2027_brandt_centre_regina_sk_sport_2027_01_08_2027"
+  },
   {
     "a": "IHL: Chicago Wolves vs Manitoba Moose",
     "o": "",
